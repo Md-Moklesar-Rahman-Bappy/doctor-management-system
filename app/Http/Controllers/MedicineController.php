@@ -21,7 +21,7 @@ class MedicineController extends Controller
 
     public function __construct(ImportService $importService, ExportService $exportService)
     {
-        $this->middleware('auth')->except(['autocomplete', 'search']);
+        $this->middleware('auth')->except(['autocomplete', 'search', 'template', 'export', 'exportFailed']);
         $this->importService = $importService;
         $this->exportService = $exportService;
     }
@@ -146,7 +146,13 @@ class MedicineController extends Controller
             'package_mark' => 5,
         ];
 
-        $totalImported = $this->importService->importFromFile($request, new Medicine, $columnMap);
+        $totalImported = $this->importService->importFromFile(
+            $request,
+            new Medicine,
+            $columnMap,
+            'file',
+            ['brand_name', 'company_name'] // Unique fields to check for duplicates
+        );
 
         if ($totalImported === 0) {
             return redirect()->route('medicines.index')->with('error', 'File is empty or could not be read.');

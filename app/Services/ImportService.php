@@ -8,7 +8,12 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class ImportService
 {
-    public function importFromFile(Request $request, Model $model, array $columnMap, string $identifier = 'file'): int
+    /**
+     * Import records from file, skipping duplicates
+     *
+     * @param array $uniqueFields Fields to check for duplicates (e.g., ['brand_name', 'company_name'])
+     */
+    public function importFromFile(Request $request, Model $model, array $columnMap, string $identifier = 'file', array $uniqueFields = []): int
     {
         $request->validate([
             $identifier => 'required|file|mimes:csv,xlsx,xls,txt|max:51200',
@@ -26,7 +31,7 @@ class ImportService
 
         $rows = $this->removeHeaderRow($rows, $columnMap);
 
-        return $this->batchInsert($model, $rows, $columnMap);
+        return $this->batchInsert($model, $rows, $columnMap, $uniqueFields);
     }
 
     private function parseFile(string $path, string $extension): array
@@ -94,11 +99,17 @@ class ImportService
         return $rows;
     }
 
-    private function batchInsert(Model $model, array $rows, array $columnMap): int
+    private function batchInsert(Model $model, array $rows, array $columnMap, array $uniqueFields = []): int
     {
         $batchSize = 500;
         $batches = array_chunk($rows, $batchSize);
         $totalImported = 0;
+
+        // Pre-load existing records if unique fields provided
+        $existingRecords = [];
+        if (! empty($uniqueFields)) {
+            $existingRecords = $this->getExistingRecords($model, $uniqueFields);
+        }
 
         foreach ($batches as $batch) {
             $records = [];
@@ -117,6 +128,11 @@ class ImportService
                 }
 
                 if (! empty($record)) {
+                    // Skip duplicate if unique fields provided
+                    if (! empty($uniqueFields) && $this->isDuplicate($record, $existingRecords, $uniqueFields)) {
+                        continue;
+                    }
+
                     $record['created_at'] = now();
                     $record['updated_at'] = now();
                     $records[] = $record;
@@ -130,8 +146,10 @@ class ImportService
                 } catch (\Exception $e) {
                     foreach ($records as $record) {
                         try {
-                            $model->create($record);
-                            $totalImported++;
+                            if (empty($uniqueFields) || ! $this->isDuplicate($record, $existingRecords, $uniqueFields)) {
+                                $model->create($record);
+                                $totalImported++;
+                            }
                         } catch (\Exception $e2) {
                             // Skip failed record
                         }
@@ -141,5 +159,33 @@ class ImportService
         }
 
         return $totalImported;
+    }
+
+    private function getExistingRecords(Model $model, array $uniqueFields): array
+    {
+        $results = $model->select($uniqueFields)->get();
+        $existing = [];
+
+        foreach ($results as $row) {
+            $key = $this->buildUniqueKey($row->toArray(), $uniqueFields);
+            $existing[$key] = true;
+        }
+
+        return $existing;
+    }
+
+    private function isDuplicate(array $record, array $existingRecords, array $uniqueFields): bool
+    {
+        $key = $this->buildUniqueKey($record, $uniqueFields);
+        return isset($existingRecords[$key]);
+    }
+
+    private function buildUniqueKey(array $record, array $uniqueFields): string
+    {
+        $parts = [];
+        foreach ($uniqueFields as $field) {
+            $parts[] = strtolower(trim($record[$field] ?? ''));
+        }
+        return implode('|', $parts);
     }
 }

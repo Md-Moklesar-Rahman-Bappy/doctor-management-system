@@ -20,7 +20,7 @@ class LabTestController extends Controller
 
     public function __construct(ImportService $importService, ExportService $exportService)
     {
-        $this->middleware('auth')->except(['autocomplete', 'search']);
+        $this->middleware('auth')->except(['autocomplete', 'search', 'template', 'export', 'exportFailed']);
         $this->importService = $importService;
         $this->exportService = $exportService;
     }
@@ -132,7 +132,13 @@ class LabTestController extends Controller
             'normal_range' => 7,
         ];
 
-        $totalImported = $this->importService->importFromFile($request, new LabTest, $columnMap);
+        $totalImported = $this->importService->importFromFile(
+            $request,
+            new LabTest,
+            $columnMap,
+            'file',
+            ['test'] // Unique field: test name
+        );
 
         if ($totalImported === 0) {
             return redirect()->route('lab-tests.index')->with('error', 'File is empty or could not be read.');
