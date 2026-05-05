@@ -1,4 +1,7 @@
-// Bootstrap 5 + Font Awesome + SweetAlert2 + AOS initialization
+// ==========================================
+// DOCTOR HMS - Main JavaScript (app.js)
+// Contains: Core initialization, Global functions, Component imports
+// ==========================================
 
 // SweetAlert2 loaded via CDN - use global Swal
 window.Swal = window.Swal || null;
@@ -100,4 +103,4 @@ window.ajaxSearch = (url, query, targetId, callback) => {
         .catch(error => console.error('Search error:', error));
 };
 
-console.log('Bootstrap 5 components loaded successfully');
+console.log('Doctor HMS app.js loaded successfully');
