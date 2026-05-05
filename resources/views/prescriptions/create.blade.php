@@ -239,15 +239,15 @@ $breadcrumbs = [
 #patient-dropdown { top: 100%; left: 0; right: 0; }
 </style>
 @endpush
-
 @push('scripts')
-<script src="{{ asset('js/prescription-create.js') }}"></script>
+    @vite(['resources/js/pages/prescriptions-create.js'])
 @endpush
 
 @push('scripts')
 <script>
-let medicineIndex = 0;
-let searchTimeout;
+// Medicine and other init scripts loaded via prescriptions-create.js
+</script>
+@endpush
 let createdPrescriptionId = null;
 
 document.addEventListener('DOMContentLoaded', function() {

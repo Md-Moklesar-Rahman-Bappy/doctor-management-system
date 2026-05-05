@@ -117,57 +117,21 @@ $breadcrumbs = [
 </div>
 
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('problem-search');
-    if (!searchInput) return;
-
-    const dropdown = document.getElementById('problem-dropdown');
-    const autocompleteUrl = '{{ route("problems.autocomplete") }}';
-    let debounceTimer;
-
-    searchInput.addEventListener('input', function() {
-        clearTimeout(debounceTimer);
-        const term = this.value.trim();
-
-        if (term.length < 2) {
-            dropdown.classList.add('d-none');
-            return;
-        }
-
-        debounceTimer = setTimeout(() => {
-            fetch(autocompleteUrl + '?term=' + encodeURIComponent(term))
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success && data.data.length > 0 && dropdown) {
-                        dropdown.innerHTML = data.data.map(item =>
-                            '<div class="px-3 py-2 hover-bg-light cursor-pointer border-bottom" onclick="selectProblem(\'' + item.id + '\', \'' + item.name + '\')">' +
-                                '<div>' +
-                                    '<span class="fw-medium">' + item.name + '</span>' +
-                                    (item.description ? '<br><small class="text-muted">' + item.description + '</small>' : '') +
-                                '</div>' +
-                            '</div>'
-                        ).join('');
-                        dropdown.classList.remove('d-none');
-                    } else if (dropdown) {
-                        dropdown.innerHTML = '<div class="px-3 py-3 text-muted text-center">No diagnoses found</div>';
-                        dropdown.classList.remove('d-none');
-                    }
-                });
-        }, 300);
+    @vite(['resources/js/components/autocomplete.js'])
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        new Autocomplete({
+            inputId: 'search-input',
+            dropdownId: 'problem-dropdown',
+            url: '{{ route("problems.autocomplete") }}',
+            renderItem: function(item) {
+                return `<div class="px-3 py-2 hover-bg-light cursor-pointer" 
+                             onclick="window.location='/problems?search=${encodeURIComponent(item.name)}'">
+                            <span class="fw-medium">${item.name}</span>
+                        </div>`;
+            }
+        });
     });
-
-    window.selectProblem = function(id, name) {
-        searchInput.value = name;
-        dropdown.classList.add('d-none');
-    };
-
-    document.addEventListener('click', function(e) {
-        if (dropdown && !dropdown.contains(e.target) && e.target !== searchInput) {
-            dropdown.classList.add('d-none');
-        }
-    });
-});
-</script>
-@endpush
+    </script>
+@endpush>
 @endsection

@@ -123,60 +123,54 @@ $breadcrumbs = [
 </div>
 
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('doctor-search');
-    if (!searchInput) return;
+    @vite(['resources/js/components/autocomplete.js'])
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('doctor-search');
+        if (!searchInput) return;
 
-    const dropdown = document.getElementById('doctor-dropdown');
-    const autocompleteUrl = '{{ route("doctors.autocomplete") }}';
-    let debounceTimer;
+        const dropdown = document.getElementById('doctor-dropdown');
+        const autocompleteUrl = '{{ route("doctors.autocomplete") }}';
+        let debounceTimer;
 
-    searchInput.addEventListener('input', function() {
-        clearTimeout(debounceTimer);
-        const term = this.value.trim();
+        searchInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            const term = this.value.trim();
 
-        if (term.length < 2) {
-            dropdown.classList.add('d-none');
-            return;
-        }
+            if (term.length < 2) {
+                dropdown.classList.add('d-none');
+                return;
+            }
 
-        debounceTimer = setTimeout(() => {
-            fetch(autocompleteUrl + '?term=' + encodeURIComponent(term))
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success && data.data.length > 0 && dropdown) {
-                        dropdown.innerHTML = data.data.map(item =>
-                            '<div class="px-3 py-2 hover-bg-light cursor-pointer border-bottom" onclick="selectDoctor(\'' + item.id + '\', \'' + item.name + '\')">' +
-                                '<div class="d-flex justify-content-between align-items-start">' +
-                                    '<div>' +
-                                        '<span class="fw-medium">' + item.name + '</span>' +
-                                        (item.email ? '<br><small class="text-muted"><i class="fas fa-envelope me-1"></i>' + item.email + '</small>' : '') +
-                                        (item.phone ? '<br><small class="text-muted"><i class="fas fa-phone me-1"></i>' + item.phone + '</small>' : '') +
+            debounceTimer = setTimeout(() => {
+                fetch(autocompleteUrl + '?term=' + encodeURIComponent(term))
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success && data.data.length > 0 && dropdown) {
+                            dropdown.innerHTML = data.data.map(item =>
+                                '<div class="px-3 py-2 hover-bg-light cursor-pointer border-bottom" onclick="selectDoctor(\'' + item.id + '\', \'' + item.name.replace(/'/g, "\\'") + '\')">' +
+                                    '<div class="d-flex justify-content-between align-items-start">' +
+                                        '<div>' +
+                                            '<span class="fw-medium">' + item.name + '</span>' +
+                                            (item.email ? '<br><small class="text-muted"><i class="fas fa-envelope me-1"></i>' + item.email + '</small>' : '') +
+                                            (item.phone ? '<br><small class="text-muted"><i class="fas fa-phone me-1"></i>' + item.phone + '</small>' : '') +
+                                        '</div>' +
                                     '</div>' +
-                                '</div>' +
-                            '</div>'
-                        ).join('');
-                        dropdown.classList.remove('d-none');
-                    } else if (dropdown) {
-                        dropdown.innerHTML = '<div class="px-3 py-3 text-muted text-center">No doctors found</div>';
-                        dropdown.classList.remove('d-none');
-                    }
-                });
-        }, 300);
-    });
+                                '</div>'
+                            ).join('');
+                            dropdown.classList.remove('d-none');
+                        } else if (dropdown) {
+                            dropdown.innerHTML = '<div class="px-3 py-3 text-muted text-center">No doctors found</div>';
+                            dropdown.classList.remove('d-none');
+                        }
+                    });
+            }, 300);
+        });
 
-    window.selectDoctor = function(id, name) {
-        searchInput.value = name;
-        dropdown.classList.add('d-none');
-    };
-
-    document.addEventListener('click', function(e) {
-        if (dropdown && !dropdown.contains(e.target) && e.target !== searchInput) {
-            dropdown.classList.add('d-none');
-        }
+        window.selectDoctor = function(id, name) {
+            window.location.href = '/doctors/' + id;
+        };
     });
-});
-</script>
+    </script>
 @endpush
 @endsection

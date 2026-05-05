@@ -3,10 +3,11 @@
 // Contains: Core initialization, Global functions, Component imports
 // ==========================================
 
-// SweetAlert2 loaded via CDN - use global Swal
-window.Swal = window.Swal || null;
-
-// AOS loaded via CDN - use global AOS
+// Import npm packages
+import 'bootstrap/dist/js/bootstrap.bundle.js';
+import AOS from 'aos';
+import Swal from 'sweetalert2';
+import toastr from 'toastr';
 
 // Import components (Bootstrap 5 compatible)
 import { initFormElements } from './components/form-elements.js';
@@ -15,6 +16,10 @@ import { initDropdowns } from './components/dropdowns.js';
 import { initDataTables } from './components/data-tables.js';
 import { initButtonSpinners } from './components/spinners.js';
 import { initTabs } from './components/tabs.js';
+
+// Make available globally
+window.Swal = Swal;
+window.toastr = toastr;
 
 // Initialize AOS
 document.addEventListener('DOMContentLoaded', function() {
@@ -31,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initButtonSpinners();
     initTabs();
 
-    console.log('Bootstrap components loaded successfully');
+    console.log('Doctor HMS app loaded successfully');
 });
 
 // Global SweetAlert2 toast notification function
@@ -59,6 +64,11 @@ window.showToast = (message, type = 'success') => {
         icon: icons[type] || 'info',
         title: message
     });
+};
+
+// Global toastr notification function (alternative)
+window.showToastr = (message, type = 'success') => {
+    toastr[type](message);
 };
 
 // Global SweetAlert2 confirm delete dialog

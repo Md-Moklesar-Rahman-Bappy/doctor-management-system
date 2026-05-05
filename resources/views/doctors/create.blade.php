@@ -80,41 +80,7 @@ $breadcrumbs = [
                         </div>
 
                         @push('scripts')
-                        <script>
-                        let degreeCount = 1;
-
-                        function addDegree() {
-                            degreeCount++;
-                            const container = document.getElementById('degrees-container');
-
-                            const div = document.createElement('div');
-                            div.className = 'input-group mb-2 degree-row';
-                            div.innerHTML = `
-                                <input type="text" name="degrees[]" class="form-control"
-                                       placeholder="e.g., MD">
-                                <button type="button" class="btn btn-outline-danger" onclick="removeDegree(this)">
-                                    <i class="fas fa-times"></i>
-                                </button>
-                            `;
-
-                            container.appendChild(div);
-                            updateRemoveButtons();
-                        }
-
-                        function removeDegree(button) {
-                            button.closest('.degree-row').remove();
-                            degreeCount--;
-                            updateRemoveButtons();
-                        }
-
-                        function updateRemoveButtons() {
-                            const rows = document.querySelectorAll('.degree-row');
-                            rows.forEach(row => {
-                                const btn = row.querySelector('button');
-                                btn.disabled = rows.length <= 1;
-                            });
-                        }
-                        </script>
+                            @vite(['resources/js/pages/doctors-create.js'])
                         @endpush
 
                         <div class="d-flex gap-3 pt-3 border-top">
