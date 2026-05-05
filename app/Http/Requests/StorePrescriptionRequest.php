@@ -2,9 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Foundation\Http\FormRequest;
 
 class StorePrescriptionRequest extends FormRequest
 {
@@ -19,16 +18,40 @@ class StorePrescriptionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'patient_id' => 'required_without:new_patient_name|exists:patients,id',
+            'patient_id' => 'nullable|exists:patients,id',
             'doctor_id' => 'required|exists:doctors,id',
             'problem' => 'nullable',
             'tests' => 'nullable',
             'medicines' => 'nullable',
-            'new_patient_name' => 'nullable|required_without:patient_id|string|max:255',
-            'new_patient_age' => 'nullable|required_with:new_patient_name|integer|min:0|max:150',
-            'new_patient_sex' => 'nullable|required_with:new_patient_name|in:male,female',
-            'new_patient_date' => 'nullable|required_with:new_patient_name|date',
+            'new_patient_name' => 'nullable|string|max:255',
+            'new_patient_age' => 'nullable|integer|min:0|max:150',
+            'new_patient_sex' => 'nullable|in:male,female',
+            'new_patient_date' => 'nullable|date',
         ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator) {
+            $hasPatientId = $this->filled('patient_id');
+            $hasNewPatient = $this->filled('new_patient_name');
+
+            if (! $hasPatientId && ! $hasNewPatient) {
+                $validator->errors()->add('patient_id', 'Please select an existing patient or provide new patient details.');
+            }
+
+            if ($hasNewPatient) {
+                if (! $this->filled('new_patient_age')) {
+                    $validator->errors()->add('new_patient_age', 'Age is required for new patients.');
+                }
+                if (! $this->filled('new_patient_sex')) {
+                    $validator->errors()->add('new_patient_sex', 'Sex is required for new patients.');
+                }
+                if (! $this->filled('new_patient_date')) {
+                    $validator->errors()->add('new_patient_date', 'Date is required for new patients.');
+                }
+            }
+        });
     }
 
     public function messages(): array
@@ -47,7 +70,7 @@ class StorePrescriptionRequest extends FormRequest
     {
         \Log::warning('Prescription validation failed', [
             'errors' => $validator->errors()->toArray(),
-            'input' => request()->except(['_token'])
+            'input' => request()->except(['_token']),
         ]);
 
         // Let Laravel handle the response based on request type (web vs AJAX)

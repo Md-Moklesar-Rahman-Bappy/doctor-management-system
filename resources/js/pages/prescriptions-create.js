@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (!patientSearch || !patientDropdown) return;
 
-    // Patient search with live AJAX
     patientSearch.addEventListener('input', function() {
         clearTimeout(searchTimeout);
         const searchTerm = this.value.trim();
@@ -55,14 +54,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 300);
     });
 
-    // Close dropdown on click outside
     document.addEventListener('click', function(e) {
         if (!e.target.closest('#patient-search') && !e.target.closest('#patient-dropdown')) {
             patientDropdown.classList.add('d-none');
         }
     });
 
-    // New patient toggle
     const newPatientToggle = document.getElementById('new-patient-toggle');
     if (newPatientToggle) {
         newPatientToggle.addEventListener('change', function() {
@@ -78,7 +75,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Global function for patient selection
 window.selectPatient = function(el) {
     const id = el.getAttribute('data-id');
     const uniqueId = el.getAttribute('data-unique-id');
@@ -95,7 +91,6 @@ window.selectPatient = function(el) {
     document.getElementById('new-patient-toggle').checked = false;
     document.getElementById('new-patient-form').classList.add('d-none');
 
-    // Show basic info
     const sexFormatted = sex ? (sex.charAt(0).toUpperCase() + sex.slice(1)) : 'N/A';
     document.getElementById('info-unique-id').textContent = uniqueId;
     document.getElementById('info-name').value = name;
@@ -104,7 +99,6 @@ window.selectPatient = function(el) {
     document.getElementById('prescription-date').value = new Date().toISOString().split('T')[0];
     document.getElementById('existing-patient-info').classList.remove('d-none');
 
-    // Fetch full details
     fetch('/patients/unique/' + encodeURIComponent(uniqueId))
         .then(res => res.json())
         .then(data => {
@@ -161,7 +155,6 @@ window.showPatientHistory = function(p) {
     }
 }
 
-// Problem functions
 window.addProblem = function() {
     const container = document.getElementById('problems-container');
     const div = document.createElement('div');
@@ -185,7 +178,6 @@ function updateProblemButtons() {
     });
 }
 
-// Test functions
 window.addTest = function() {
     const container = document.getElementById('tests-container');
     const div = document.createElement('div');
@@ -217,51 +209,59 @@ window.addMedicineSearch = function() {
     div.innerHTML = '<div class="row g-2 align-items-center">' +
 
         '<!-- 1. Brand Name -->' +
-        '<div class="col-md-3">' +
+        '<div class="col-md-2">' +
         '    <div class="input-group">' +
         '        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-primary"></i></span>' +
-        '        <input type="text" class="form-control border-start-0 medicine-search-input" placeholder="Medicine name" onkeyup="searchMedicine(this, event)">' +
+        '        <input type="text" class="form-control border-start-0 medicine-search-input" placeholder="Medicine" onkeyup="searchMedicine(this, event)">' +
         '        <div class="medicine-dropdown position-absolute start-0 top-100 mt-1 w-100 shadow-lg bg-white rounded-3 border d-none" style="z-index: 1050; max-height: 200px; overflow-y: auto;"></div>' +
         '    </div>' +
         '</div>' +
 
         '<!-- 2. Dosage -->' +
-        '<div class="col-md-3">' +
+        '<div class="col-md-2">' +
         '    <div class="d-flex align-items-center border rounded px-2 bg-white" style="height: 38px;">' +
         '        <select class="form-select form-select-sm border-0 bg-transparent text-center px-1 fw-bold medicine-dose-1">' +
         '            <option value="0">0</option>' +
-        '            <option value="0.5">??</option>' +
+        '            <option value="0.5">1/2</option>' +
         '            <option value="1" selected>1</option>' +
         '        </select>' +
         '        <span class="text-muted">+</span>' +
         '        <select class="form-select form-select-sm border-0 bg-transparent text-center px-1 fw-bold medicine-dose-2">' +
         '            <option value="0" selected>0</option>' +
-        '            <option value="0.5">??</option>' +
+        '            <option value="0.5">1/2</option>' +
         '            <option value="1">1</option>' +
         '        </select>' +
         '        <span class="text-muted">+</span>' +
         '        <select class="form-select form-select-sm border-0 bg-transparent text-center px-1 fw-bold medicine-dose-3">' +
         '            <option value="0">0</option>' +
-        '            <option value="0.5">??</option>' +
+        '            <option value="0.5">1/2</option>' +
         '            <option value="1" selected>1</option>' +
         '        </select>' +
         '    </div>' +
         '</div>' +
 
-        '<!-- 3. Duration -->' +
+        '<!-- 3. Timing (Before/After Meal) -->' +
+        '<div class="col-md-2">' +
+        '    <select class="form-select form-select-sm medicine-timing">' +
+        '        <option value="after">After Meal</option>' +
+        '        <option value="before">Before Meal</option>' +
+        '    </select>' +
+        '</div>' +
+
+        '<!-- 4. Duration -->' +
         '<div class="col-md-3">' +
         '    <div class="input-group">' +
         '        <span class="input-group-text bg-white small text-muted">For</span>' +
         '        <input type="number" class="form-control medicine-duration-num" placeholder="7">' +
-        '        <select class="form-select bg-light fw-bold medicine-duration-unit" style="max-width: 100px;">' +
-        '            <option value="days" selected>Days</option>' +
-        '            <option value="months">Months</option>' +
-        '            <option value="weeks">Weeks</option>' +
+        '        <select class="form-select bg-light fw-bold medicine-duration-unit" style="max-width: 90px;">' +
+        '            <option value="Days" selected>Days</option>' +
+        '            <option value="Weeks">Weeks</option>' +
+        '            <option value="Months">Months</option>' +
         '        </select>' +
         '    </div>' +
         '</div>' +
 
-        '<!-- 4. Add Button -->' +
+        '<!-- 5. Add Button -->' +
         '<div class="col-md-1">' +
         '    <button class="btn btn-primary w-100 shadow-sm" title="Add Medicine" onclick="addMedicine(this)">' +
         '        <i class="fas fa-plus"></i>' +
@@ -272,6 +272,7 @@ window.addMedicineSearch = function() {
         '    <div class="d-flex align-items-center gap-2 flex-wrap">' +
         '        <span class="badge bg-primary medicine-display-name"></span>' +
         '        <span class="badge bg-secondary medicine-display-dose"></span>' +
+        '        <span class="badge bg-warning text-dark medicine-display-timing"></span>' +
         '        <span class="badge bg-info medicine-display-duration"></span>' +
         '        <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeMedicineSearch(this)"><i class="fas fa-times"></i></button>' +
         '    </div>' +
@@ -282,6 +283,7 @@ window.addMedicineSearch = function() {
         '<input type="hidden" class="medicine-strength" name="medicines[' + medicineIndex + '][strength]" value="">' +
         '<input type="hidden" class="medicine-generic" name="medicines[' + medicineIndex + '][generic_name]" value="">' +
         '<input type="hidden" class="medicine-dose-hidden" name="medicines[' + medicineIndex + '][dosage]" value="">' +
+        '<input type="hidden" class="medicine-timing-hidden" name="medicines[' + medicineIndex + '][timing]" value="">' +
         '<input type="hidden" class="medicine-duration-hidden" name="medicines[' + medicineIndex + '][duration]" value="">' +
         '</div>';
     container.appendChild(div);
@@ -332,12 +334,14 @@ window.selectMedicine = function(el, id, brandName, genericName, strength) {
     row.querySelector('.medicine-generic').value = genericName || '';
     row.querySelector('.medicine-strength').value = strength || '';
 
-    // Update display badges
     row.querySelector('.medicine-display-name').textContent = displayName;
     const dose1 = row.querySelector('.medicine-dose-1').value;
     const dose2 = row.querySelector('.medicine-dose-2').value;
     const dose3 = row.querySelector('.medicine-dose-3').value;
     row.querySelector('.medicine-display-dose').textContent = dose1 + '+' + dose2 + '+' + dose3;
+
+    const timing = row.querySelector('.medicine-timing').value;
+    row.querySelector('.medicine-display-timing').textContent = timing === 'before' ? 'Before Meal' : 'After Meal';
 
     const durationNum = row.querySelector('.medicine-duration-num').value || '7';
     const durationUnit = row.querySelector('.medicine-duration-unit').value;
@@ -358,26 +362,24 @@ window.addMedicine = function(button) {
          return;
      }
 
-    // Collect dosage
     const dose1 = row.querySelector('.medicine-dose-1').value;
     const dose2 = row.querySelector('.medicine-dose-2').value;
     const dose3 = row.querySelector('.medicine-dose-3').value;
     const dosage = dose1 + '+' + dose2 + '+' + dose3;
 
-    // Collect duration
+    const timing = row.querySelector('.medicine-timing').value;
     const durationNum = row.querySelector('.medicine-duration-num').value || '7';
     const durationUnit = row.querySelector('.medicine-duration-unit').value;
     const duration = durationNum + ' ' + durationUnit;
 
-    // Set hidden inputs
     row.querySelector('.medicine-dose-hidden').value = dosage;
+    row.querySelector('.medicine-timing-hidden').value = timing;
     row.querySelector('.medicine-duration-hidden').value = duration;
 
-    // Update display badges
     row.querySelector('.medicine-display-dose').textContent = dosage;
+    row.querySelector('.medicine-display-timing').textContent = timing === 'before' ? 'Before Meal' : 'After Meal';
     row.querySelector('.medicine-display-duration').textContent = duration;
 
-    // Disable fields
     row.querySelectorAll('select, input').forEach(el => el.disabled = true);
     button.disabled = true;
     button.innerHTML = '<i class="fas fa-check"></i>';
@@ -393,7 +395,6 @@ window.removeMedicineSearch = function(button) {
 // Form submission via AJAX
 document.getElementById('prescription-form').addEventListener('submit', function(e) {
     e.preventDefault();
-    console.log('Form submit handler loaded');
 
     const patientId = document.getElementById('patient-id').value;
     const newPatientName = document.getElementById('new-patient-name')?.value;
@@ -421,6 +422,7 @@ document.getElementById('prescription-form').addEventListener('submit', function
                 id: row.querySelector('.medicine-id').value,
                 name: name,
                 dosage: row.querySelector('.medicine-dose-hidden').value,
+                timing: row.querySelector('.medicine-timing-hidden').value,
                 duration: row.querySelector('.medicine-duration-hidden').value,
                 strength: row.querySelector('.medicine-strength').value,
                 generic_name: row.querySelector('.medicine-generic').value
@@ -445,14 +447,7 @@ document.getElementById('prescription-form').addEventListener('submit', function
     formData.set('tests', JSON.stringify(tests));
     formData.set('medicines', JSON.stringify(medicines));
 
-    console.log('Submitting form with data:');
-    for (let pair of formData.entries()) {
-        console.log(pair[0] + ': ' + pair[1]);
-    }
-
-    // Debug: check doctor_id
     const doctorId = this.querySelector('[name="doctor_id"]')?.value;
-    console.log('doctor_id value:', doctorId);
     if (!doctorId) {
         window.Swal.fire('Error', 'Doctor ID is missing. Please refresh the page or contact support.', 'error');
         submitBtn.disabled = false;
@@ -568,4 +563,3 @@ window.resetForm = function() {
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-

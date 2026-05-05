@@ -11,9 +11,7 @@ class UpdatePrescriptionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $prescription = $this->route('prescription');
-
-        return $prescription && $prescription->user_id === auth()->id();
+        return auth()->check();
     }
 
     public function rules(): array

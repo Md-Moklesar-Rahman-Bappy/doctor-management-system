@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePrescriptionRequest;
 use App\Http\Requests\UpdatePrescriptionRequest;
 use App\Models\LabTest;
 use App\Models\Patient;
 use App\Models\Prescription;
 use App\Models\Problem;
 use App\Services\PrescriptionService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Barryvdh\DomPDF\Facade\Pdf;
 
 class PrescriptionController extends Controller
 {
@@ -25,12 +26,19 @@ class PrescriptionController extends Controller
 
     public function index(Request $request): View
     {
+        $user = auth()->user();
+        $doctor = $user->doctor;
+
+        $query = Prescription::with(['patient', 'doctor']);
+
+        if ($doctor) {
+            $query->where('doctor_id', $doctor->id);
+        }
+
         $search = $request->input('search', '');
         $perPage = $request->input('per_page', 25);
         $sortBy = $request->input('sort', 'id');
         $direction = $request->input('direction', 'desc');
-
-        $query = Prescription::with(['patient', 'doctor']);
 
         if ($search) {
             $query->whereHas('patient', function ($q) use ($search) {
@@ -56,26 +64,37 @@ class PrescriptionController extends Controller
         $problems = Problem::orderBy('name')->paginate(50);
         $labTests = LabTest::orderBy('test')->paginate(50);
 
-        // If patient_id is passed from patient profile
         $selectedPatientId = $request->get('patient_id');
 
         return view('prescriptions.create', compact('doctor', 'problems', 'labTests', 'selectedPatientId'));
     }
 
-    public function store(\App\Http\Requests\StorePrescriptionRequest $request)
+    public function store(StorePrescriptionRequest $request)
     {
         \Log::info('Store method called', ['data' => $request->all()]);
-        
+
         try {
             \Log::info('Full request data', $request->all());
-            
+
             $doctor = auth()->user()->doctor ?? null;
             $doctorId = $doctor ? $doctor->id : $request->doctor_id;
-            
+
             \Log::info('Doctor ID', ['doctor_id' => $doctorId, 'user_id' => auth()->id()]);
-            
-            if (!$doctorId) {
+
+            if (! $doctorId) {
                 return response()->json(['success' => false, 'message' => 'Doctor profile not found'], 400);
+            }
+
+            if ($request->filled('new_patient_name')) {
+                $userId = auth()->user()->id ?? null;
+                $patient = Patient::create([
+                    'patient_name' => $request->new_patient_name,
+                    'age' => $request->new_patient_age,
+                    'sex' => $request->new_patient_sex,
+                    'date' => $request->new_patient_date,
+                    'user_id' => $userId,
+                ]);
+                $request->merge(['patient_id' => $patient->id]);
             }
 
             $prescription = $this->prescriptionService->createPrescription($request, $doctorId);
@@ -90,22 +109,14 @@ class PrescriptionController extends Controller
             if ($request->wantsJson()) {
                 return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
             }
-            return back()->with('error', 'Error creating prescription: ' . $e->getMessage());
+
+            return back()->with('error', 'Error creating prescription: '.$e->getMessage());
         }
     }
 
     public function show($id): View
     {
         $prescription = Prescription::with(['patient', 'doctor'])->findOrFail($id);
-        $user = auth()->user();
-
-        // Authorization check - user must be the doctor or the patient's owner
-        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
-        $isPatientOwner = $prescription->patient && $prescription->patient->user_id === $user->id;
-
-        if (!$isDoctor && !$isPatientOwner && !$user->isAdmin()) {
-            abort(403, 'Unauthorized action.');
-        }
 
         return view('prescriptions.show', compact('prescription'));
     }
@@ -114,13 +125,6 @@ class PrescriptionController extends Controller
     {
         $prescription = Prescription::with(['patient', 'doctor'])->findOrFail($id);
         $user = auth()->user();
-
-        // Authorization check - user must be the doctor or admin
-        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
-
-        if (!$isDoctor && !$user->isAdmin()) {
-            abort(403, 'Unauthorized action.');
-        }
 
         $doctor = $user->doctor;
         $problems = Problem::orderBy('name')->paginate(50);
@@ -132,31 +136,17 @@ class PrescriptionController extends Controller
     public function update(UpdatePrescriptionRequest $request, $id): RedirectResponse
     {
         $prescription = Prescription::findOrFail($id);
-        $user = auth()->user();
 
-        // Authorization check - user must be the doctor or admin
-        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
-
-        if (!$isDoctor && !$user->isAdmin()) {
-            abort(403, 'Unauthorized action.');
-        }
+        \Log::info('Updating prescription', ['id' => $id, 'request_data' => $request->all()]);
 
         $this->prescriptionService->updatePrescription($request, $prescription);
 
-        return redirect()->route('prescriptions.index')->with('success', 'Prescription updated successfully!');
+        return redirect()->route('prescriptions.show', $prescription->id)->with('success', 'Prescription updated successfully!');
     }
 
     public function destroy($id): RedirectResponse
     {
         $prescription = Prescription::findOrFail($id);
-        $user = auth()->user();
-
-        // Authorization check - user must be the doctor or admin
-        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
-
-        if (!$isDoctor && !$user->isAdmin()) {
-            abort(403, 'Unauthorized action.');
-        }
 
         $prescription->delete();
 
@@ -166,20 +156,11 @@ class PrescriptionController extends Controller
     public function downloadPdf($id)
     {
         $prescription = Prescription::with(['patient', 'doctor'])->findOrFail($id);
-        $user = auth()->user();
-
-        // Authorization check - user must be the doctor or the patient's owner
-        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
-        $isPatientOwner = $prescription->patient && $prescription->patient->user_id === $user->id;
-
-        if (!$isDoctor && !$isPatientOwner && !$user->isAdmin()) {
-            abort(403, 'Unauthorized action.');
-        }
 
         $pdf = Pdf::loadView('prescriptions.pdf', compact('prescription'))
             ->setPaper('a4', 'portrait');
 
-        $fileName = 'prescription_' . ($prescription->patient->patient_name ?? 'patient') . '_' . $prescription->created_at->format('Y-m-d') . '.pdf';
+        $fileName = 'prescription_'.($prescription->patient->patient_name ?? 'patient').'_'.$prescription->created_at->format('Y-m-d').'.pdf';
 
         return $pdf->download($fileName);
     }
@@ -187,15 +168,6 @@ class PrescriptionController extends Controller
     public function printView($id)
     {
         $prescription = Prescription::with(['patient', 'doctor'])->findOrFail($id);
-        $user = auth()->user();
-
-        // Authorization check
-        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
-        $isPatientOwner = $prescription->patient && $prescription->patient->user_id === $user->id;
-
-        if (!$isDoctor && !$isPatientOwner && !$user->isAdmin()) {
-            abort(403, 'Unauthorized action.');
-        }
 
         return view('prescriptions.print', compact('prescription'));
     }
