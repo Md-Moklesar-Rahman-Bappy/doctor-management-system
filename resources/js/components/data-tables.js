@@ -84,5 +84,3 @@ function initTableFiltering(table) {
 
 // Auto-initialize on DOM load
 document.addEventListener('DOMContentLoaded', initDataTables);
-
-export { initDataTables, exportTable as default };

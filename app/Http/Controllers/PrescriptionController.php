@@ -184,6 +184,22 @@ class PrescriptionController extends Controller
         return $pdf->download($fileName);
     }
 
+    public function printView($id)
+    {
+        $prescription = Prescription::with(['patient', 'doctor'])->findOrFail($id);
+        $user = auth()->user();
+
+        // Authorization check
+        $isDoctor = $prescription->doctor && $prescription->doctor->user_id === $user->id;
+        $isPatientOwner = $prescription->patient && $prescription->patient->user_id === $user->id;
+
+        if (!$isDoctor && !$isPatientOwner && !$user->isAdmin()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('prescriptions.print', compact('prescription'));
+    }
+
     public function getPatientPrescriptions($patientId)
     {
         $prescriptions = $this->prescriptionService->getPatientPrescriptions($patientId);

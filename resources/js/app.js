@@ -1,15 +1,9 @@
 // Bootstrap 5 + Font Awesome + SweetAlert2 + AOS initialization
 
-// Import Bootstrap JS
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+// SweetAlert2 loaded via CDN - use global Swal
+window.Swal = window.Swal || null;
 
-// Import SweetAlert2
-import Swal from 'sweetalert2';
-window.Swal = Swal;
-
-// Import AOS (Animate On Scroll)
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+// AOS loaded via CDN - use global AOS
 
 // Import components (Bootstrap 5 compatible)
 import { initFormElements } from './components/form-elements.js';
