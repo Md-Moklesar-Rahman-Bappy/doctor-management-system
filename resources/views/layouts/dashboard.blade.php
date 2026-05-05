@@ -96,32 +96,32 @@
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main Menu</div>
             <a href="/dashboard" class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}">
-                <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard
+                <i class="fas fa-tachometer-alt fa-fw"></i> <span>Dashboard</span>
             </a>
             <a href="/doctors" class="nav-link {{ request()->is('doctors*') ? 'active' : '' }}">
-                <i class="fas fa-user-md fa-fw"></i> Doctors
+                <i class="fas fa-user-md fa-fw"></i> <span>Doctors</span>
             </a>
             <a href="/patients" class="nav-link {{ request()->is('patients*') ? 'active' : '' }}">
-                <i class="fas fa-users fa-fw"></i> Patients
+                <i class="fas fa-users fa-fw"></i> <span>Patients</span>
             </a>
             <a href="/prescriptions" class="nav-link {{ request()->is('prescriptions*') ? 'active' : '' }}">
-                <i class="fas fa-file-prescription fa-fw"></i> Prescriptions
+                <i class="fas fa-file-prescription fa-fw"></i> <span>Prescriptions</span>
             </a>
 
             <div class="nav-section-title">Inventory</div>
             <a href="/medicines" class="nav-link {{ request()->is('medicines*') ? 'active' : '' }}">
-                <i class="fas fa-pills fa-fw"></i> Medicines
+                <i class="fas fa-pills fa-fw"></i> <span>Medicines</span>
             </a>
             <a href="/lab-tests" class="nav-link {{ request()->is('lab-tests*') ? 'active' : '' }}">
-                <i class="fas fa-flask fa-fw"></i> Lab Tests
+                <i class="fas fa-flask fa-fw"></i> <span>Lab Tests</span>
             </a>
             <a href="/lab-test-reports" class="nav-link {{ request()->is('lab-test-reports*') ? 'active' : '' }}">
-                <i class="fas fa-vial fa-fw"></i> Lab Reports
+                <i class="fas fa-vial fa-fw"></i> <span>Lab Reports</span>
             </a>
 
             <div class="nav-section-title">Other</div>
             <a href="/problems" class="nav-link {{ request()->is('problems*') ? 'active' : '' }}">
-                <i class="fas fa-stethoscope fa-fw"></i> Diagnoses
+                <i class="fas fa-stethoscope fa-fw"></i> <span>Diagnoses</span>
             </a>
         </nav>
 

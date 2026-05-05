@@ -74,7 +74,7 @@ $breadcrumbs = [
                                 <a href="{{ route('prescriptions.edit', $prescription->id) }}" class="btn btn-sm btn-outline-secondary" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="{{ route('prescriptions.show', $prescription->id) }}" class="btn btn-sm btn-outline-info" title="Print" onclick="event.preventDefault(); const win = window.open(this.href, '_blank'); win.onload = function() { win.print(); };">
+                                <a href="{{ route('prescriptions.print-view', $prescription->id) }}" class="btn btn-sm btn-outline-info" title="Print" target="_blank">
                                     <i class="fas fa-print"></i>
                                 </a>
                                 <a href="{{ route('prescriptions.download', $prescription->id) }}" class="btn btn-sm btn-outline-success" title="Download PDF">

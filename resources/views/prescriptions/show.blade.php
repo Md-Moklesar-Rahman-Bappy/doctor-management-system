@@ -1,14 +1,5 @@
 @extends('layouts.dashboard')
 
-@section('scripts')
-<script>
-    function printPrescription() {
-        // Open print view matching PDF design
-        window.open('{{ route("prescriptions.print-view", $prescription->id) }}', '_blank');
-    }
-</script>
-@endsection
-
 @section('content')
 @php
 $breadcrumbs = [
