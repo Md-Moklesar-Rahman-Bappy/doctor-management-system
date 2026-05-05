@@ -11,19 +11,20 @@ $breadcrumbs = [
     <!-- Page Header -->
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 gap-3" data-aos="fade-down">
         <div>
-            <h3 class="page-title mb-1">Patients</h3>
-            <p class="page-description mb-0">Manage patient records</p>
+            <h3 class="fw-bold mb-1" style="font-family: var(--font-display);">Patients</h3>
+            <p class="text-muted mb-0">Manage patient records</p>
         </div>
         <a href="{{ route('patients.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-            <i class="fas fa-user-plus"></i> Add Patient
+            <i class="fas fa-user-plus"></i>
+            Add Patient
         </a>
     </div>
 
-    <div class="card shadow-sm" data-aos="fade-up">
+    <div class="card" data-aos="fade-up">
         <!-- Filter/Search Header -->
         <div class="card-header bg-white border-bottom">
             <form method="GET" action="{{ route('patients.index') }}" class="d-flex align-items-center gap-2 flex-wrap position-relative">
-                <div class="input-group flex-1 position-relative" style="max-width: 400px;">
+                <div class="input-group" style="max-width: 400px;">
                     <span class="input-group-text bg-light border-end-0">
                         <i class="fas fa-search text-muted"></i>
                     </span>
@@ -45,7 +46,7 @@ $breadcrumbs = [
         <!-- Table -->
         <div class="table-responsive">
             <table class="table table-hover mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th>SL</th>
                         <th>Unique ID</th>
@@ -60,14 +61,14 @@ $breadcrumbs = [
                     @forelse($patients as $index => $patient)
                     <tr>
                         <td class="text-muted">{{ $patients->firstItem() + $index }}</td>
-                        <td><span class="fw-medium">{{ $patient->unique_id }}</span></td>
+                        <td><span class="fw-medium text-primary">{{ $patient->unique_id }}</span></td>
                         <td>
                             <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                    <span class="fw-semibold text-success small text-uppercase">{{ substr($patient->patient_name, 0, 2) }}</span>
+                                <div class="rounded-circle bg-emerald-100 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                                    <span class="fw-semibold text-emerald small text-uppercase">{{ substr($patient->patient_name, 0, 2) }}</span>
                                 </div>
                                 <div>
-                                    <div class="fw-medium">{{ $patient->patient_name }}</div>
+                                    <div class="fw-medium text-gray-800">{{ $patient->patient_name }}</div>
                                 </div>
                             </div>
                         </td>
@@ -75,7 +76,7 @@ $breadcrumbs = [
                         <td class="text-muted">{{ ucfirst($patient->sex) }}</td>
                         <td class="text-muted">{{ $patient->date }}</td>
                         <td>
-                            <div class="d-flex gap-1">
+                            <div class="d-flex gap-2">
                                 <a href="{{ route('patients.show', $patient->id) }}" class="btn btn-sm btn-outline-primary" title="View">
                                     <i class="fas fa-eye"></i>
                                 </a>
@@ -93,14 +94,15 @@ $breadcrumbs = [
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="py-5">
+                        <td colspan="7" class="py-5">
                             <x-empty-state
                                 title="No patients found"
                                 description="Add your first patient to get started"
                             >
                                 <x-slot:action>
                                     <a href="{{ route('patients.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-                                        <i class="fas fa-user-plus"></i> Add Patient
+                                        <i class="fas fa-user-plus me-2"></i>
+                                        Add Patient
                                     </a>
                                 </x-slot:action>
                             </x-empty-state>

@@ -11,19 +11,20 @@ $breadcrumbs = [
     <!-- Page Header -->
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 gap-3" data-aos="fade-down">
         <div>
-            <h3 class="page-title mb-1">Doctors</h3>
-            <p class="page-description mb-0">Manage doctor records</p>
+            <h3 class="fw-bold mb-1" style="font-family: var(--font-display);">Doctors</h3>
+            <p class="text-muted mb-0">Manage doctor records</p>
         </div>
         <a href="{{ route('doctors.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-            <i class="fas fa-user-md me-1"></i> Add Doctor
+            <i class="fas fa-user-md"></i>
+            Add Doctor
         </a>
     </div>
 
-    <div class="card shadow-sm" data-aos="fade-up">
+    <div class="card" data-aos="fade-up">
         <!-- Filter/Search Header -->
         <div class="card-header bg-white border-bottom">
             <form method="GET" action="{{ route('doctors.index') }}" class="d-flex align-items-center gap-2 flex-wrap position-relative">
-                <div class="input-group flex-1 position-relative" style="max-width: 400px;">
+                <div class="input-group" style="max-width: 400px;">
                     <span class="input-group-text bg-light border-end-0">
                         <i class="fas fa-search text-muted"></i>
                     </span>
@@ -45,7 +46,7 @@ $breadcrumbs = [
         <!-- Table -->
         <div class="table-responsive">
             <table class="table table-hover mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th>SL</th>
                         <th>Name</th>
@@ -61,11 +62,11 @@ $breadcrumbs = [
                         <td class="text-muted">{{ $doctors->firstItem() + $index }}</td>
                         <td>
                             <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <div class="rounded-circle bg-primary-100 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
                                     <span class="fw-semibold text-primary small text-uppercase">{{ substr($doctor->name, 0, 2) }}</span>
                                 </div>
                                 <div>
-                                    <div class="fw-medium">{{ $doctor->name }}</div>
+                                    <div class="fw-medium text-gray-800">{{ $doctor->name }}</div>
                                 </div>
                             </div>
                         </td>
@@ -75,13 +76,13 @@ $breadcrumbs = [
                             @if($doctor->degrees)
                                 <div class="d-flex flex-wrap gap-1">
                                     @foreach($doctor->degrees as $degree)
-                                        <span class="badge bg-info-subtle text-info-emphasis">{{ $degree }}</span>
+                                        <span class="badge bg-primary-subtle text-primary-emphasis">{{ $degree }}</span>
                                     @endforeach
                                 </div>
                             @endif
                         </td>
                         <td>
-                            <div class="d-flex gap-1">
+                            <div class="d-flex gap-2">
                                 <a href="{{ route('doctors.show', $doctor->id) }}" class="btn btn-sm btn-outline-primary" title="View">
                                     <i class="fas fa-eye"></i>
                                 </a>
@@ -103,7 +104,8 @@ $breadcrumbs = [
                             >
                                 <x-slot:action>
                                     <a href="{{ route('doctors.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-                                        <i class="fas fa-user-md me-1"></i> Add Doctor
+                                        <i class="fas fa-user-md me-2"></i>
+                                        Add Doctor
                                     </a>
                                 </x-slot:action>
                             </x-empty-state>

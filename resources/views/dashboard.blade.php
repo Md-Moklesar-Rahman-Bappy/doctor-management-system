@@ -7,7 +7,7 @@ $breadcrumbs = [
 ];
 @endphp
 
-<div class="animate__animated animate__fadeIn">
+<div>
     <!-- Welcome Banner -->
     <div class="welcome-banner mb-4" data-aos="fade-down">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center position-relative" style="z-index: 1;">
@@ -149,7 +149,7 @@ $breadcrumbs = [
                 </div>
                 <div class="card-body p-0">
                     <div class="activity-item">
-                        <div class="activity-icon">
+                        <div class="activity-icon bg-emerald-100 text-emerald">
                             <i class="fas fa-plus"></i>
                         </div>
                         <div class="activity-content">
@@ -158,7 +158,7 @@ $breadcrumbs = [
                         </div>
                     </div>
                     <div class="activity-item">
-                        <div class="activity-icon">
+                        <div class="activity-icon bg-primary-100 text-primary">
                             <i class="fas fa-file-medical"></i>
                         </div>
                         <div class="activity-content">
@@ -167,7 +167,7 @@ $breadcrumbs = [
                         </div>
                     </div>
                     <div class="activity-item">
-                        <div class="activity-icon">
+                        <div class="activity-icon bg-cyan-100 text-cyan">
                             <i class="fas fa-vial"></i>
                         </div>
                         <div class="activity-content">
