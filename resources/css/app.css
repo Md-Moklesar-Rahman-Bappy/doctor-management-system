@@ -21,43 +21,43 @@
     --primary-50: #eef2ff;
     --primary-100: #e0e7ff;
     --primary-200: #c7d2fe;
-    
+
     /* Success/Medical Green */
     --success: #10b981;
     --success-light: #34d399;
     --success-50: #ecfdf5;
     --success-100: #d1fae5;
-    
+
     /* Warning/Alert */
     --warning: #f59e0b;
     --warning-light: #fbbf24;
     --warning-50: #fffbeb;
     --warning-100: #fef3c7;
-    
+
     /* Danger/Error */
     --danger: #ef4444;
     --danger-light: #f87171;
     --danger-50: #fef2f2;
     --danger-100: #fee2e2;
-    
+
     /* Info/Cyan */
     --info: #06b6d4;
     --info-light: #22d3ee;
     --info-50: #ecfeff;
     --info-100: #cffafe;
-    
+
     /* Purple */
     --purple: #8b5cf6;
     --purple-light: #a78bfa;
     --purple-50: #f5f3ff;
     --purple-100: #ede9fe;
-    
+
     /* Pink */
     --pink: #ec4899;
     --pink-light: #f472b6;
     --pink-50: #fdf2f8;
     --pink-100: #fce7f3;
-    
+
     /* Neutral Grays */
     --gray-50: #f8fafc;
     --gray-100: #f1f5f9;
@@ -69,18 +69,18 @@
     --gray-700: #334155;
     --gray-800: #1e293b;
     --gray-900: #0f172a;
-    
+
     /* Layout */
     --sidebar-width: 260px;
     --navbar-height: 64px;
-    
+
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    
+
     /* Border Radius */
     --radius-sm: 6px;
     --radius: 8px;
@@ -97,6 +97,16 @@ body {
     background-color: var(--gray-50);
     color: var(--gray-800);
     line-height: 1.6;
+    overflow-x: hidden;
+}
+
+html, body {
+    max-width: 100%;
+}
+
+.main-content {
+    max-width: 100vw;
+    box-sizing: border-box;
 }
 
 /* Custom Scrollbar */
@@ -149,7 +159,7 @@ body {
 }
 
 /* ==========================================
-   Sidebar - Skydash Style (Always visible on desktop)
+   Sidebar - Skydash Style
    ========================================== */
 .sidebar {
     position: fixed;
@@ -195,11 +205,11 @@ body {
 }
 
 /* Mobile: Sidebar hidden by default, shown on toggle */
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
     .sidebar {
         transform: translateX(-100%);
     }
-    
+
     .sidebar.show {
         transform: translateX(0);
     }
@@ -258,14 +268,34 @@ body {
    ========================================== */
 .main-content {
     margin-left: 260px;
-    padding: 1.5rem;
-    min-height: calc(100vh - 64px);
+    padding: 5rem 1.5rem 1.5rem 1.5rem;
+    min-height: 100vh;
     transition: margin-left 0.3s ease;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1199.98px) {
+    .sidebar {
+        width: 240px;
+    }
+    .main-content {
+        margin-left: 240px;
+        padding-top: 5rem;
+    }
+    :root {
+        --sidebar-width: 240px;
+    }
+}
+
+@media (max-width: 991.98px) {
     .main-content {
         margin-left: 0;
+        padding: 4.5rem 1rem 1rem 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .main-content {
+        padding: 4rem 0.75rem 0.75rem 0.75rem;
     }
 }
 
@@ -337,6 +367,52 @@ body {
 .stat-card.warning::before { background: linear-gradient(90deg, var(--warning), var(--pink)); }
 .stat-card.warning .stat-icon { background: linear-gradient(135deg, var(--warning-50), var(--warning-100)); color: var(--warning); }
 
+@media (min-width: 1200px) {
+    .stat-card {
+        padding: 1.75rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .stat-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .stat-card {
+        padding: 1rem;
+    }
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .stat-card {
+        padding: 0.875rem;
+    }
+    .stat-value {
+        font-size: 1.25rem;
+    }
+    .stat-label {
+        font-size: 0.75rem;
+    }
+    .stat-trend {
+        font-size: 0.75rem;
+    }
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.875rem;
+    }
+}
+
 /* ==========================================
    Quick Action Cards - Colorful
    ========================================== */
@@ -393,6 +469,35 @@ body {
     transform: scale(1.1);
 }
 
+@media (max-width: 767.98px) {
+    .action-card {
+        padding: 1rem;
+    }
+    .action-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .action-card {
+        padding: 0.875rem;
+    }
+    .action-card h6 {
+        font-size: 0.875rem;
+    }
+    .action-card p {
+        font-size: 0.75rem;
+    }
+    .action-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        margin-bottom: 0.5rem !important;
+    }
+}
+
 /* ==========================================
    Welcome Banner - Colorful Gradient
    ========================================== */
@@ -439,6 +544,7 @@ body {
     font-weight: 700;
     font-size: 1.75rem;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    line-height: 1.2;
 }
 
 .welcome-banner p {
@@ -454,6 +560,45 @@ body {
     font-size: 0.875rem;
     font-weight: 500;
     border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 991.98px) {
+    .welcome-banner {
+        padding: 1.5rem;
+    }
+    .welcome-banner h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .welcome-banner {
+        padding: 1.25rem;
+    }
+    .welcome-banner h2 {
+        font-size: 1.25rem;
+    }
+    .welcome-banner p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .welcome-banner {
+        padding: 1rem;
+        border-radius: var(--radius);
+    }
+    .welcome-banner h2 {
+        font-size: 1.125rem;
+        line-height: 1.3;
+    }
+    .welcome-banner p {
+        font-size: 0.875rem;
+    }
+    .date-badge {
+        font-size: 0.75rem !important;
+        padding: 0.375rem 0.75rem !important;
+    }
 }
 
 /* ==========================================
@@ -535,6 +680,12 @@ body {
     padding: 1rem;
 }
 
+@media (max-width: 991.98px) {
+    .chart-container {
+        height: 250px;
+    }
+}
+
 /* ==========================================
    Badge Enhancements
    ========================================== */
@@ -563,6 +714,11 @@ body {
     color: var(--warning) !important;
 }
 
+.badge-lg {
+    padding: 0.5em 0.75em;
+    font-size: 0.875rem;
+}
+
 /* ==========================================
    Button Enhancements
    ========================================== */
@@ -573,6 +729,7 @@ body {
     gap: 0.5rem;
     transition: all 0.2s ease;
     border-radius: var(--radius);
+    min-height: 44px;
 }
 
 .btn-primary {
@@ -585,6 +742,37 @@ body {
     border-color: var(--primary-dark);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
+}
+
+.btn-sm, .badge, .btn-group-sm > .btn {
+    min-height: 32px;
+}
+
+@media (max-width: 575.98px) {
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8125rem;
+    }
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+    }
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    .display-6 {
+        font-size: 1.5rem;
+    }
+    .btn.w-100-sm {
+        width: 100%;
+    }
+    .btn-group {
+        flex-wrap: wrap;
+    }
+    .btn-group .btn {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
 }
 
 /* ==========================================
@@ -606,6 +794,28 @@ body {
     color: var(--gray-700);
 }
 
+.table {
+    min-width: 600px;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background-color: var(--gray-300);
+    border-radius: 999px;
+}
+
+.table-responsive .table {
+    margin-bottom: 0;
+}
+
 /* ==========================================
    Form Enhancements
    ========================================== */
@@ -613,11 +823,39 @@ body {
     border-radius: var(--radius);
     border-color: var(--gray-300);
     transition: all 0.2s ease;
+    font-size: 16px; /* Prevent zoom on iOS */
 }
 
 .form-control:focus, .form-select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .form-label {
+        font-size: 0.875rem;
+    }
+    .input-group-text {
+        padding: 0.375rem 0.5rem;
+    }
+    .input-group:not(.flex-nowrap) {
+        flex-wrap: wrap;
+    }
+    .input-group:not(.flex-nowrap) > .form-control {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .form-check-input {
+        width: 1.1em;
+        height: 1.1em;
+    }
+    .form-check-label {
+        font-size: 0.875rem;
+    }
 }
 
 /* ==========================================
@@ -627,12 +865,25 @@ body {
     background: transparent;
     padding: 0;
     margin-bottom: 1rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+}
+
+.breadcrumb::-webkit-scrollbar {
+    display: none;
+}
+
+.breadcrumb-item {
+    white-space: nowrap;
+    font-size: 0.8125rem;
 }
 
 .breadcrumb-item a {
     color: var(--gray-500);
     text-decoration: none;
-    font-size: 0.875rem;
     transition: color 0.2s ease;
 }
 
@@ -643,6 +894,9 @@ body {
 .breadcrumb-item.active {
     color: var(--gray-800);
     font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
 }
 
 /* ==========================================
@@ -715,40 +969,10 @@ body {
     cursor: pointer;
 }
 
-/* ==========================================
-   Print Styles
-   ========================================== */
-@media print {
-    .sidebar, .navbar, .btn, .action-card {
-        display: none !important;
-    }
-    
-    .main-content {
-        margin-left: 0 !important;
-        padding: 0 !important;
-    }
-    
-    .card {
-        box-shadow: none !important;
-        border: 1px solid var(--gray-200) !important;
-    }
-}
-
-/* ==========================================
-   Responsive
-   ========================================== */
-@media (max-width: 768px) {
-    .sidebar {
-        margin-left: -260px;
-    }
-    
-    .sidebar.show, .main-content {
-        margin-left: 0;
-    }
-    
-    .welcome-banner h2 {
-        font-size: 1.25rem;
-    }
+.nav-link,
+.btn,
+.dropdown-item {
+    transition: all 0.2s ease;
 }
 
 /* ==========================================
@@ -799,9 +1023,213 @@ body {
 }
 
 /* ==========================================
-   Badge LG
+   Responsive Text Truncation
    ========================================== */
-.badge-lg {
-    padding: 0.5em 0.75em;
-    font-size: 0.875rem;
+.text-truncate-responsive {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+}
+
+@media (min-width: 768px) {
+    .text-truncate-responsive {
+        max-width: 250px;
+    }
+}
+
+@media (min-width: 992px) {
+    .text-truncate-responsive {
+        max-width: 400px;
+    }
+}
+
+/* ==========================================
+   Card Grid Responsive Fixes
+   ========================================== */
+.row.g-4 {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .row.g-4 {
+        --bs-gutter-x: 0.75rem;
+        --bs-gutter-y: 0.75rem;
+    }
+    .col-6 {
+        padding-left: 0.375rem;
+        padding-right: 0.375rem;
+    }
+}
+
+/* ==========================================
+   Modal Responsive
+   ========================================== */
+.modal-dialog {
+    margin: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .modal-dialog {
+        margin: 0.25rem;
+    }
+    .modal-body {
+        padding: 1rem;
+    }
+    .modal-header, .modal-footer {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* ==========================================
+   Welcome Page Responsive Enhancements
+   ========================================== */
+@media (max-width: 575.98px) {
+    .display-5 {
+        font-size: 1.5rem !important;
+        line-height: 1.3 !important;
+    }
+    .display-6 {
+        font-size: 1.25rem !important;
+    }
+    .lead {
+        font-size: 1rem;
+    }
+    .welcome-stats {
+        gap: 1.5rem !important;
+    }
+    .welcome-stats .h3 {
+        font-size: 1.25rem;
+    }
+    .welcome-stats .small {
+        font-size: 0.75rem;
+    }
+    .col-lg-6.d-none.d-lg-block {
+        display: none !important;
+    }
+}
+
+/* ==========================================
+   Mobile Flex Fixes
+   ========================================== */
+@media (max-width: 575.98px) {
+    .card.shadow-sm {
+        border-radius: var(--radius);
+    }
+    .card-header {
+        padding: 0.75rem 1rem !important;
+    }
+    .card-body.p-4 {
+        padding: 1rem !important;
+    }
+    .gap-3 {
+        gap: 0.75rem !important;
+    }
+    .gap-2 {
+        gap: 0.5rem !important;
+    }
+    .btn {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* ==========================================
+   Auth Pages Responsive (Login/Register)
+   ========================================== */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.auth-card {
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden;
+}
+
+.auth-card .card-body {
+    padding: 0;
+}
+
+.auth-left-side {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    min-height: 300px;
+}
+
+@media (max-width: 767.98px) {
+    .auth-left-side {
+        min-height: 200px;
+        padding: 2rem 1.5rem !important;
+    }
+    .auth-form-side {
+        padding: 1.5rem !important;
+    }
+    .auth-page {
+        align-items: flex-start;
+        padding-top: 1rem;
+    }
+    .auth-card {
+        border-radius: var(--radius-md) !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-left-side {
+        min-height: 150px;
+        padding: 1.5rem 1rem !important;
+    }
+    .auth-left-side h3 {
+        font-size: 1.25rem;
+    }
+    .auth-left-side p {
+        font-size: 0.875rem;
+    }
+    .auth-form-side {
+        padding: 1rem !important;
+    }
+    .auth-form-side .text-center.mb-4 {
+        margin-bottom: 1rem !important;
+    }
+    .auth-form-side .rounded-circle {
+        width: 48px !important;
+        height: 48px !important;
+    }
+    .auth-form-side h3 {
+        font-size: 1.25rem;
+    }
+    .auth-form-side p {
+        font-size: 0.875rem;
+    }
+}
+
+/* ==========================================
+   Print Styles
+   ========================================== */
+@media print {
+    .sidebar, .navbar, .btn, .action-card, .sidebar-overlay {
+        display: none !important;
+    }
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid var(--gray-200) !important;
+        break-inside: avoid;
+    }
+    body {
+        overflow: visible !important;
+    }
+    .table-responsive {
+        overflow: visible !important;
+    }
+    .table {
+        min-width: auto !important;
+    }
 }

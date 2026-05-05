@@ -20,11 +20,14 @@
                     Modern, efficient, and built for today's healthcare professionals.
                 </p>
 
-                <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
-                    <a href="/register" class="btn btn-primary btn-lg px-5">
+                <div class="d-flex flex-column flex-sm-row gap-3 mb-4 mb-sm-5">
+                    <a href="/register" class="btn btn-primary btn-lg px-4 px-sm-5 w-100 w-sm-auto">
                         Get Started Free
                     </a>
-                    <a href="#features" class="btn btn-outline-secondary btn-lg px-5">
+                    <a href="/login" class="btn btn-outline-primary btn-lg px-4 px-sm-5 w-100 w-sm-auto">
+                        Sign In
+                    </a>
+                    <a href="#features" class="btn btn-outline-secondary btn-lg px-4 px-sm-5 w-100 w-sm-auto">
                         Learn More
                     </a>
                 </div>

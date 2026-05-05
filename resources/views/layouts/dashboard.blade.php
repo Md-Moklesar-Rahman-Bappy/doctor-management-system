@@ -128,9 +128,9 @@
     <!-- Main Content -->
     <main class="main-content">
         <!-- Breadcrumbs -->
-        @if(isset($breadcrumbs))
+        @if(isset($breadcrumbs) && count($breadcrumbs) > 0)
             <nav aria-label="breadcrumb" class="mb-3">
-                <ol class="breadcrumb mb-2">
+                <ol class="breadcrumb mb-0 bg-light px-3 py-2 rounded-3">
                     <li class="breadcrumb-item"><a href="/dashboard"><i class="fas fa-home me-1"></i>Home</a></li>
                     @foreach($breadcrumbs as $crumb)
                         @if(isset($crumb['url']))

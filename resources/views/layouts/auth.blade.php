@@ -17,7 +17,7 @@
 </head>
 <body class="bg-light">
     <!-- Main Content -->
-    <main>
+    <main class="auth-page">
         @yield('content')
     </main>
 

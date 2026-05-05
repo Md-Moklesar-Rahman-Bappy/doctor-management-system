@@ -1,21 +1,15 @@
 @extends('layouts.auth')
 
 @section('content')
-@php
-$breadcrumbs = [
-    ['label' => 'Register'],
-];
-@endphp
-
 <div class="min-vh-100 d-flex align-items-center">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-10 col-xl-8">
-                <div class="card border-0 shadow-lg" data-aos="fade-up">
+                <div class="card border-0 shadow-lg auth-card" data-aos="fade-up">
                     <div class="card-body p-0">
                         <div class="row g-0">
                             <!-- Left Side - Branding -->
-                            <div class="col-md-6 d-none d-md-flex align-items-center" style="background: linear-gradient(135deg, #198754 0%, #157347 100%);">
+                            <div class="col-md-6 d-none d-md-flex align-items-center auth-left-side" style="background: linear-gradient(135deg, #198754 0%, #157347 100%);">
                                 <div class="p-5 text-white text-center">
                                     <div class="mb-4">
                                         <div class="rounded-circle bg-white bg-opacity-25 d-inline-flex align-items-center justify-content-center mb-3" style="width: 96px; height: 96px;">
@@ -49,7 +43,7 @@ $breadcrumbs = [
                             </div>
 
                             <!-- Right Side - Registration Form -->
-                            <div class="col-md-6">
+                            <div class="col-md-6 auth-form-side">
                                 <div class="p-4 p-md-5">
                                     <div class="text-center mb-4">
                                         <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
