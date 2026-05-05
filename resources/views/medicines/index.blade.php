@@ -19,14 +19,6 @@ $breadcrumbs = [
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fas fa-check-circle me-2"></i>
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
     @if(session('warning'))
         <div class="alert alert-warning alert-dismissible fade show" role="alert">
             <div class="d-flex align-items-center justify-content-between w-100">
@@ -80,80 +72,77 @@ $breadcrumbs = [
             </div>
         </div>
 
-        <!-- Medicine Cards -->
-        <div class="d-flex flex-column gap-3">
-            @forelse($medicines as $index => $medicine)
-            <div class="card p-3 border-0 shadow-sm mb-3 bg-white">
-                <div class="row g-2 align-items-center">
-                    <!-- Brand Name -->
-                    <div class="col-md-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="fas fa-pills text-primary"></i>
-                            <div>
-                                <div class="fw-medium">{{ $medicine->brand_name }}</div>
-                                @if($medicine->generic_name)
-                                    <div class="small text-muted">{{ $medicine->generic_name }}</div>
-                                @endif
+        <!-- Medicines Table -->
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-uppercase small fw-semibold text-muted">SL</th>
+                        <th class="text-uppercase small fw-semibold text-muted">Brand Name</th>
+                        <th class="text-uppercase small fw-semibold text-muted">Strength</th>
+                        <th class="text-uppercase small fw-semibold text-muted">Dosage Type</th>
+                        <th class="text-uppercase small fw-semibold text-muted">Company</th>
+                        <th class="text-uppercase small fw-semibold text-muted">Package</th>
+                        <th class="text-uppercase small fw-semibold text-muted text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($medicines as $index => $medicine)
+                    <tr>
+                        <td class="text-muted">{{ $medicines->firstItem() + $index }}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-pills text-primary"></i>
+                                <div>
+                                    <div class="fw-medium">{{ $medicine->brand_name }}</div>
+                                    @if($medicine->generic_name)
+                                        <div class="small text-muted">{{ $medicine->generic_name }}</div>
+                                    @endif
+                                </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Strength -->
-                    <div class="col-md-2">
-                        <span class="badge bg-secondary">{{ $medicine->strength ?? 'N/A' }}</span>
-                    </div>
-
-                    <!-- Dosage Type -->
-                    <div class="col-md-2">
-                        <span class="text-muted small">{{ $medicine->dosage_type ?? 'N/A' }}</span>
-                    </div>
-
-                    <!-- Company -->
-                    <div class="col-md-2">
-                        <span class="text-muted small">{{ $medicine->company_name ?? 'N/A' }}</span>
-                    </div>
-
-                    <!-- Package -->
-                    <div class="col-md-2">
-                        <span class="text-muted small">{{ $medicine->package_mark ?? 'N/A' }}</span>
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="col-md-1">
-                        <div class="d-flex gap-1">
-                            <a href="{{ route('medicines.edit', $medicine->id) }}" class="btn btn-sm btn-outline-secondary" title="Edit">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <form method="POST" action="{{ route('medicines.destroy', $medicine->id) }}" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete" onclick="return confirm('Are you sure?')">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            @empty
-            <div class="py-5">
-                <x-empty-state
-                    title="No medicines found"
-                    description="Add your first medicine or import from Excel to get started"
-                >
-                    <x-slot:action>
-                        <div class="d-flex gap-2 justify-content-center flex-wrap">
-                            <a href="{{ route('medicines.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-                                <i class="fas fa-pills me-1"></i> Add Medicine
-                            </a>
-                            <button onclick="document.getElementById('importModal').classList.remove('d-none')" class="btn btn-outline-secondary d-flex align-items-center gap-2">
-                                <i class="fas fa-file-import me-1"></i> Import
-                            </button>
-                        </div>
-                    </x-slot:action>
-                </x-empty-state>
-            </div>
-            @endforelse
+                        </td>
+                        <td><span class="badge bg-secondary">{{ $medicine->strength ?? 'N/A' }}</span></td>
+                        <td><span class="text-muted small">{{ $medicine->dosage_type ?? 'N/A' }}</span></td>
+                        <td><span class="text-muted small">{{ $medicine->company_name ?? 'N/A' }}</span></td>
+                        <td><span class="text-muted small">{{ $medicine->package_mark ?? 'N/A' }}</span></td>
+                        <td class="text-end">
+                            <div class="d-flex gap-1 justify-content-end">
+                                <a href="{{ route('medicines.edit', $medicine->id) }}" class="btn btn-sm btn-outline-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form method="POST" action="{{ route('medicines.destroy', $medicine->id) }}" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete" onclick="return confirm('Are you sure?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <x-empty-state
+                                title="No medicines found"
+                                description="Add your first medicine or import from Excel to get started"
+                            >
+                                <x-slot:action>
+                                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                        <a href="{{ route('medicines.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
+                                            <i class="fas fa-pills me-1"></i> Add Medicine
+                                        </a>
+                                        <button onclick="document.getElementById('importModal').classList.remove('d-none')" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+                                            <i class="fas fa-file-import me-1"></i> Import
+                                        </button>
+                                    </div>
+                                </x-slot:action>
+                            </x-empty-state>
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
         @if($medicines->hasPages())

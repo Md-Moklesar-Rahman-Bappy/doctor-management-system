@@ -59,14 +59,7 @@ $breadcrumbs = [
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>
-                            <a href="{{ route('lab_test_reports.index', ['sort' => 'id', 'direction' => request('direction') == 'asc' ? 'desc' : 'asc', 'search' => $search]) }}" class="text-decoration-none text-dark">
-                                ID
-                                @if(request('sort') == 'id')
-                                    <span>{!! request('direction') == 'asc' ? '↑' : '↓' !!}</span>
-                                @endif
-                            </a>
-                        </th>
+                        <th>SL</th>
                         <th>Patient</th>
                         <th>
                             <a href="{{ route('lab_test_reports.index', ['sort' => 'test_name', 'direction' => request('direction') == 'asc' ? 'desc' : 'asc', 'search' => $search]) }}" class="text-decoration-none text-dark">
@@ -89,9 +82,9 @@ $breadcrumbs = [
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($reports as $report)
+                    @forelse($reports as $index => $report)
                     <tr>
-                        <td class="text-muted">{{ $report->id }}</td>
+                        <td class="text-muted">{{ $reports->firstItem() + $index }}</td>
                         <td>
                             <a href="{{ route('patients.show', $report->patient->id) }}" class="text-decoration-none">
                                 <span class="fw-medium text-primary">{{ $report->patient->unique_id }}</span> - {{ $report->patient->patient_name }}

@@ -44,7 +44,7 @@ $breadcrumbs = [
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>ID</th>
+                        <th>SL</th>
                         <th>Patient</th>
                         <th>Doctor</th>
                         <th>Date</th>
@@ -53,9 +53,9 @@ $breadcrumbs = [
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($prescriptions as $prescription)
+                    @forelse($prescriptions as $index => $prescription)
                     <tr>
-                        <td><span class="fw-medium">#{{ $prescription->id }}</span></td>
+                        <td class="text-muted">{{ $prescriptions->firstItem() + $index }}</td>
                         <td>
                             <a href="{{ route('patients.show', $prescription->patient->id) }}" class="text-decoration-none">
                                 {{ $prescription->patient->patient_name ?? 'N/A' }}

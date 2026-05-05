@@ -161,7 +161,9 @@ class LabTestController extends Controller
         $search = $request->input('search', '');
         $query = LabTest::query();
 
-        if ($search) {
+        // Only apply search filter if explicitly requested
+        // This allows exporting all records when search is empty
+        if ($search && $request->input('filter', 'true') === 'true') {
             $query->where('test', 'like', "%{$search}%")
                 ->orWhere('code', 'like', "%{$search}%")
                 ->orWhere('department', 'like', "%{$search}%");

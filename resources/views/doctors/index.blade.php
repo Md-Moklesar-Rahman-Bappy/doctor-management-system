@@ -47,7 +47,7 @@ $breadcrumbs = [
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>ID</th>
+                        <th>SL</th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Phone</th>
@@ -56,9 +56,9 @@ $breadcrumbs = [
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($doctors as $doctor)
+                    @forelse($doctors as $index => $doctor)
                     <tr>
-                        <td class="text-muted">{{ $doctor->id }}</td>
+                        <td class="text-muted">{{ $doctors->firstItem() + $index }}</td>
                         <td>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">

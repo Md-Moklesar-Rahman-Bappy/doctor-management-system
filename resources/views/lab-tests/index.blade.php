@@ -219,18 +219,18 @@ $breadcrumbs = [
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Export Tests</h5>
+                        <h5 class="modal-title">Export All Tests</h5>
                         <button onclick="document.getElementById('exportModal').classList.add('d-none')" class="btn-close"></button>
                     </div>
                     <form action="{{ route('lab-tests.export') }}" method="GET" class="d-flex flex-column gap-3 p-4">
-                        <div>
-                            <label class="form-label fw-medium">Search (optional)</label>
-                            <input type="text" name="search" value="{{ $search ?? '' }}" class="form-control">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            This will export ALL lab tests to CSV. Current filters will not be applied.
                         </div>
                         <div class="d-flex justify-content-end gap-2">
                             <button type="button" onclick="document.getElementById('exportModal').classList.add('d-none')" class="btn btn-secondary">Cancel</button>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-download me-1"></i> Export
+                                <i class="fas fa-download me-1"></i> Export All
                             </button>
                         </div>
                     </form>
