@@ -8,11 +8,11 @@ $breadcrumbs = [
 @endphp
 
 <div class="animate__animated animate__fadeIn">
-    <!-- Welcome Banner with Gradient -->
+    <!-- Welcome Banner -->
     <div class="welcome-banner mb-4" data-aos="fade-down">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center position-relative" style="z-index: 1;">
             <div>
-                <h2 class="fw-bold mb-2">Welcome back, {{ auth()->user()->name ?? 'User' }}! 👋</h2>
+                <h2 class="fw-bold mb-2">Welcome back, {{ auth()->user()->name ?? 'User' }}!</h2>
                 <p class="mb-0 opacity-90">Here's what's happening with your medical practice today.</p>
             </div>
             <div class="mt-3 mt-md-0">
@@ -23,7 +23,7 @@ $breadcrumbs = [
         </div>
     </div>
 
-    <!-- Stats Cards Row with Colorful Design -->
+    <!-- Stats Cards -->
     <div class="row g-4 mb-4">
         <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="100">
             <div class="stat-card primary h-100">
@@ -86,12 +86,12 @@ $breadcrumbs = [
         </div>
     </div>
 
-    <!-- Quick Actions & Recent Activity Row (Moved to Front) -->
+    <!-- Quick Actions & Recent Activity -->
     <div class="row g-4 mb-4">
         <!-- Quick Actions -->
         <div class="col-lg-8" data-aos="fade-up">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-bottom">
+            <div class="card">
+                <div class="card-header">
                     <h5 class="card-title fw-semibold mb-0">
                         <i class="fas fa-bolt text-warning me-2"></i>Quick Actions
                     </h5>
@@ -100,7 +100,7 @@ $breadcrumbs = [
                     <div class="row g-3">
                         <div class="col-md-6 col-xl-3">
                             <a href="{{ route('doctors.create') }}" class="action-card h-100">
-                                <div class="action-icon" style="background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); color: var(--primary);">
+                                <div class="action-icon">
                                     <i class="fas fa-user-md"></i>
                                 </div>
                                 <h6 class="fw-semibold mb-1">Add Doctor</h6>
@@ -109,7 +109,7 @@ $breadcrumbs = [
                         </div>
                         <div class="col-md-6 col-xl-3">
                             <a href="{{ route('patients.create') }}" class="action-card h-100">
-                                <div class="action-icon" style="background: linear-gradient(135deg, var(--success-50), var(--success-100)); color: var(--success);">
+                                <div class="action-icon">
                                     <i class="fas fa-user-plus"></i>
                                 </div>
                                 <h6 class="fw-semibold mb-1">Add Patient</h6>
@@ -118,7 +118,7 @@ $breadcrumbs = [
                         </div>
                         <div class="col-md-6 col-xl-3">
                             <a href="{{ route('prescriptions.create') }}" class="action-card h-100">
-                                <div class="action-icon" style="background: linear-gradient(135deg, var(--info-50), var(--info-100)); color: var(--info);">
+                                <div class="action-icon">
                                     <i class="fas fa-file-medical"></i>
                                 </div>
                                 <h6 class="fw-semibold mb-1">New Prescription</h6>
@@ -127,7 +127,7 @@ $breadcrumbs = [
                         </div>
                         <div class="col-md-6 col-xl-3">
                             <a href="{{ route('lab_test_reports.create') }}" class="action-card h-100">
-                                <div class="action-icon" style="background: linear-gradient(135deg, var(--warning-50), var(--warning-100)); color: var(--warning);">
+                                <div class="action-icon">
                                     <i class="fas fa-vial"></i>
                                 </div>
                                 <h6 class="fw-semibold mb-1">Lab Report</h6>
@@ -141,15 +141,15 @@ $breadcrumbs = [
 
         <!-- Recent Activity -->
         <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-bottom">
+            <div class="card h-100">
+                <div class="card-header">
                     <h5 class="card-title fw-semibold mb-0">
                         <i class="fas fa-clock text-primary me-2"></i>Recent Activity
                     </h5>
                 </div>
                 <div class="card-body p-0">
                     <div class="activity-item">
-                        <div class="activity-icon" style="background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); color: var(--primary);">
+                        <div class="activity-icon">
                             <i class="fas fa-plus"></i>
                         </div>
                         <div class="activity-content">
@@ -158,7 +158,7 @@ $breadcrumbs = [
                         </div>
                     </div>
                     <div class="activity-item">
-                        <div class="activity-icon" style="background: linear-gradient(135deg, var(--success-50), var(--success-100)); color: var(--success);">
+                        <div class="activity-icon">
                             <i class="fas fa-file-medical"></i>
                         </div>
                         <div class="activity-content">
@@ -167,7 +167,7 @@ $breadcrumbs = [
                         </div>
                     </div>
                     <div class="activity-item">
-                        <div class="activity-icon" style="background: linear-gradient(135deg, var(--info-50), var(--info-100)); color: var(--info);">
+                        <div class="activity-icon">
                             <i class="fas fa-vial"></i>
                         </div>
                         <div class="activity-content">
@@ -180,11 +180,11 @@ $breadcrumbs = [
         </div>
     </div>
 
-    <!-- Charts Row -->
+    <!-- Charts -->
     <div class="row g-4">
         <div class="col-lg-8" data-aos="fade-right">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="card-title fw-semibold mb-0">
                         <i class="fas fa-chart-line text-primary me-2"></i>Prescriptions Trend
                     </h5>
@@ -203,8 +203,8 @@ $breadcrumbs = [
         </div>
 
         <div class="col-lg-4" data-aos="fade-left">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-bottom">
+            <div class="card h-100">
+                <div class="card-header">
                     <h5 class="card-title fw-semibold mb-0">
                         <i class="fas fa-chart-pie text-primary me-2"></i>Patients by Gender
                     </h5>

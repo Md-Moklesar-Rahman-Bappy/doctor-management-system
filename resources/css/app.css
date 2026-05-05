@@ -1,7 +1,7 @@
 /* ==========================================
-   DOCTOR HMS - Main Stylesheet (app.css)
-   Contains: Layout, Common Components, Utilities
-   ========================================== */
+    DOCTOR HMS - Main Stylesheet (app.css)
+    Professional Healthcare Management System
+    ========================================== */
 
 /* Import npm packages */
 @import 'bootstrap/dist/css/bootstrap.css';
@@ -11,93 +11,97 @@
 @import 'toastr/toastr.scss';
 
 /* ==========================================
-   CSS Custom Properties (Design Tokens)
-   ========================================== */
+    CSS Custom Phroperties (Design Tokens)
+    ========================================== */
 :root {
-    /* Primary Colors */
-    --primary: #6366f1;
-    --primary-light: #818cf8;
-    --primary-dark: #4f46e5;
-    --primary-50: #eef2ff;
-    --primary-100: #e0e7ff;
-    --primary-200: #c7d2fe;
+    /* Primary Colors - Professional Medical Blue */
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-200: #bfdbfe;
 
     /* Success/Medical Green */
-    --success: #10b981;
-    --success-light: #34d399;
+    --success: #059669;
+    --success-light: #10b981;
     --success-50: #ecfdf5;
     --success-100: #d1fae5;
 
     /* Warning/Alert */
-    --warning: #f59e0b;
-    --warning-light: #fbbf24;
+    --warning: #d97706;
+    --warning-light: #f59e0b;
     --warning-50: #fffbeb;
     --warning-100: #fef3c7;
 
     /* Danger/Error */
-    --danger: #ef4444;
-    --danger-light: #f87171;
+    --danger: #dc2626;
+    --danger-light: #ef4444;
     --danger-50: #fef2f2;
     --danger-100: #fee2e2;
 
     /* Info/Cyan */
-    --info: #06b6d4;
-    --info-light: #22d3ee;
+    --info: #0891b2;
+    --info-light: #06b6d4;
     --info-50: #ecfeff;
     --info-100: #cffafe;
 
     /* Purple */
-    --purple: #8b5cf6;
-    --purple-light: #a78bfa;
+    --purple: #7c3aed;
+    --purple-light: #8b5cf6;
     --purple-50: #f5f3ff;
     --purple-100: #ede9fe;
 
     /* Pink */
-    --pink: #ec4899;
-    --pink-light: #f472b6;
+    --pink: #db2777;
+    --pink-light: #ec4899;
     --pink-50: #fdf2f8;
     --pink-100: #fce7f3;
 
     /* Neutral Grays */
-    --gray-50: #f8fafc;
-    --gray-100: #f1f5f9;
-    --gray-200: #e2e8f0;
-    --gray-300: #cbd5e1;
-    --gray-400: #94a3b8;
-    --gray-500: #64748b;
-    --gray-600: #475569;
-    --gray-700: #334155;
-    --gray-800: #1e293b;
-    --gray-900: #0f172a;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
 
     /* Layout */
     --sidebar-width: 260px;
     --navbar-height: 64px;
 
-    /* Shadows */
+    /* Shadows - Refined and Subtle */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 
     /* Border Radius */
     --radius-sm: 6px;
     --radius: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
 }
 
 /* ==========================================
-   Base Styles
-   ========================================== */
+    Base Styles
+    ========================================== */
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     background-color: var(--gray-50);
     color: var(--gray-800);
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 html, body {
@@ -109,19 +113,21 @@ html, body {
     box-sizing: border-box;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar - Professional */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--gray-100);
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
     background-color: var(--gray-300);
-    border-radius: 999px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -129,13 +135,14 @@ html, body {
 }
 
 /* ==========================================
-   Navbar - Skydash Style
-   ========================================== */
+    Navbar - Professional Style
+    ========================================== */
 .navbar {
     height: 64px;
-    background: white !important;
-    border-bottom: 1px solid #e9ecef;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
     padding: 0 1.5rem;
     z-index: 1030;
 }
@@ -143,24 +150,27 @@ html, body {
 .navbar-brand {
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--gray-800) !important;
+    color: var(--gray-900) !important;
+    letter-spacing: -0.025em;
 }
 
 /* User Avatar */
 .user-avatar {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 600;
     font-size: 0.875rem;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--gray-100);
 }
 
 /* ==========================================
-   Sidebar - Skydash Style
-   ========================================== */
+    Sidebar - Professional Style
+    ========================================== */
 .sidebar {
     position: fixed;
     top: 64px;
@@ -169,23 +179,24 @@ html, body {
     height: calc(100vh - 64px);
     overflow-y: auto;
     background: white;
-    border-right: 1px solid #e9ecef;
+    border-right: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
     z-index: 1020;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
 }
 
 .sidebar-nav {
-    padding: 1rem 0;
+    padding: 1.25rem 0;
     flex-grow: 1;
     overflow-y: auto;
 }
 
 .sidebar-footer {
-    padding: 1rem;
-    border-top: 1px solid #e9ecef;
-    background: white;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--gray-200);
+    background: var(--gray-50);
 }
 
 /* Sidebar Overlay for Mobile */
@@ -193,6 +204,7 @@ html, body {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
     z-index: 1015;
     opacity: 0;
     visibility: hidden;
@@ -216,34 +228,34 @@ html, body {
 }
 
 /* ==========================================
-   Sidebar Navigation
-   ========================================== */
+    Sidebar Navigation
+    ========================================== */
 .sidebar .nav-link {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1rem;
-    color: #4b5563 !important;
-    border-radius: 8px;
-    margin: 0.25rem 0.75rem;
-    transition: all 0.2s ease;
+    color: var(--gray-600) !important;
+    border-radius: var(--radius-md);
+    margin: 0.125rem 0.75rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     font-weight: 500;
     font-size: 0.875rem;
     text-decoration: none;
 }
 
 .sidebar .nav-link:hover {
-    background-color: #f3f4f6 !important;
-    color: #2563eb !important;
+    background-color: var(--primary-50) !important;
+    color: var(--primary) !important;
     transform: translateX(4px);
     text-decoration: none;
 }
 
 .sidebar .nav-link.active {
-    background-color: #2563eb !important;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
     color: white !important;
     font-weight: 600;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     text-decoration: none;
 }
 
@@ -252,15 +264,16 @@ html, body {
     text-align: center;
     font-size: 1rem;
     flex-shrink: 0;
+    opacity: 0.9;
 }
 
 .sidebar .nav-section-title {
     font-size: 0.6875rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #9ca3af !important;
-    padding: 1rem 1.25rem 0.5rem;
+    letter-spacing: 0.08em;
+    color: var(--gray-400) !important;
+    padding: 1.25rem 1.25rem 0.5rem;
 }
 
 /* ==========================================
@@ -300,39 +313,48 @@ html, body {
 }
 
 /* ==========================================
-   Cards - Modern Style
-   ========================================== */
+    Cards - Professional Style
+    ========================================== */
 .card {
     border: none;
     box-shadow: var(--shadow);
-    border-radius: var(--radius-md);
-    transition: all 0.3s ease;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     background: white;
+    border: 1px solid var(--gray-100);
 }
 
 .card:hover {
     box-shadow: var(--shadow-md);
+    border-color: var(--gray-200);
 }
 
 .card-header {
     background-color: white;
-    border-bottom: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-100);
     font-weight: 600;
-    padding: 1rem 1.25rem;
-    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
 }
 
 .card-body {
-    padding: 1.25rem;
+    padding: 1.5rem;
+}
+
+.card-footer {
+    background-color: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg) !important;
 }
 
 /* ==========================================
-   Stat Cards - Colorful Design
-   ========================================== */
+    Stat Cards - Professional Design
+    ========================================== */
 .stat-card {
     background: white;
-    border: none;
-    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
     padding: 1.5rem;
     box-shadow: var(--shadow);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -345,27 +367,28 @@ html, body {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 4px;
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    width: 4px;
+    height: 100%;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
 }
 
 .stat-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-xl);
+    border-color: var(--gray-200);
 }
 
-.stat-card.primary::before { background: linear-gradient(90deg, var(--primary), var(--purple)); }
-.stat-card.primary .stat-icon { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); color: var(--primary); }
+.stat-card.primary::before { background: linear-gradient(180deg, var(--primary), var(--primary-dark)); }
+.stat-card.primary .stat-icon { background: var(--primary-50); color: var(--primary); }
 
-.stat-card.success::before { background: linear-gradient(90deg, var(--success), var(--info)); }
-.stat-card.success .stat-icon { background: linear-gradient(135deg, var(--success-50), var(--success-100)); color: var(--success); }
+.stat-card.success::before { background: linear-gradient(180deg, var(--success), #047857); }
+.stat-card.success .stat-icon { background: var(--success-50); color: var(--success); }
 
-.stat-card.info::before { background: linear-gradient(90deg, var(--info), var(--primary)); }
-.stat-card.info .stat-icon { background: linear-gradient(135deg, var(--info-50), var(--info-100)); color: var(--info); }
+.stat-card.info::before { background: linear-gradient(180deg, var(--info), #0e7490); }
+.stat-card.info .stat-icon { background: var(--info-50); color: var(--info); }
 
-.stat-card.warning::before { background: linear-gradient(90deg, var(--warning), var(--pink)); }
-.stat-card.warning .stat-icon { background: linear-gradient(135deg, var(--warning-50), var(--warning-100)); color: var(--warning); }
+.stat-card.warning::before { background: linear-gradient(180deg, var(--warning), #b45309); }
+.stat-card.warning .stat-icon { background: var(--warning-50); color: var(--warning); }
 
 @media (min-width: 1200px) {
     .stat-card {
@@ -414,14 +437,14 @@ html, body {
 }
 
 /* ==========================================
-   Quick Action Cards - Colorful
-   ========================================== */
+    Quick Action Cards - Professional
+    ========================================== */
 .action-card {
     background: white;
-    border: 2px solid var(--gray-100);
-    border-radius: var(--radius-md);
-    padding: 1.25rem;
-    transition: all 0.3s ease;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     color: var(--gray-700);
     display: block;
@@ -436,15 +459,15 @@ html, body {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--primary), var(--purple));
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
     transform: scaleX(0);
     transition: transform 0.3s ease;
 }
 
 .action-card:hover {
     border-color: var(--primary-200);
-    background: linear-gradient(135deg, white, var(--primary-50));
-    transform: translateY(-4px);
+    background: var(--primary-50);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
     color: var(--primary);
 }
@@ -456,17 +479,20 @@ html, body {
 .action-card .action-icon {
     width: 52px;
     height: 52px;
-    border-radius: var(--radius);
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.25rem;
     margin-bottom: 0.75rem;
     transition: all 0.3s ease;
+    background: var(--gray-50);
 }
 
 .action-card:hover .action-icon {
-    transform: scale(1.1);
+    transform: scale(1.05);
+    background: var(--primary-100);
+    color: var(--primary);
 }
 
 @media (max-width: 767.98px) {
@@ -499,11 +525,11 @@ html, body {
 }
 
 /* ==========================================
-   Welcome Banner - Colorful Gradient
-   ========================================== */
+    Welcome Banner - Professional Gradient
+    ========================================== */
 .welcome-banner {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 50%, var(--pink) 100%);
-    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: var(--radius-xl);
     padding: 2rem;
     color: white;
     position: relative;
@@ -518,7 +544,7 @@ html, body {
     right: -10%;
     width: 300px;
     height: 300px;
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
     border-radius: 50%;
     animation: float 6s ease-in-out infinite;
 }
@@ -530,7 +556,7 @@ html, body {
     right: 10%;
     width: 200px;
     height: 200px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 50%;
     animation: float 8s ease-in-out infinite reverse;
 }
@@ -543,7 +569,6 @@ html, body {
 .welcome-banner h2 {
     font-weight: 700;
     font-size: 1.75rem;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     line-height: 1.2;
 }
 
@@ -553,13 +578,13 @@ html, body {
 }
 
 .welcome-banner .date-badge {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
     padding: 0.5rem 1rem;
     border-radius: 999px;
     font-size: 0.875rem;
     font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 @media (max-width: 991.98px) {

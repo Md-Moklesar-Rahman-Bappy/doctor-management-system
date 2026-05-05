@@ -16,43 +16,29 @@
     @stack('styles')
 </head>
 <body>
-    <!-- Top Navbar - Skydash Style (White with shadow) -->
-    <nav class="navbar navbar-expand fixed-top" style="height: 64px; background: white; border-bottom: 1px solid #e9ecef; box-shadow: 0 0 10px rgba(0,0,0,0.05); padding: 0 1.5rem; z-index: 1030;">
+    <!-- Top Navbar - Professional Style -->
+    <nav class="navbar navbar-expand fixed-top">
         <div class="container-fluid px-4">
             <!-- Hamburger Menu Button (Mobile Only) -->
-            <button class="btn btn-link text-dark p-0 me-3 d-md-none" id="sidebarToggle" style="font-size: 1.25rem;">
+            <button class="btn btn-link text-dark p-0 me-3 d-md-none" id="sidebarToggle">
                 <i class="fas fa-bars"></i>
             </button>
 
             <!-- Brand Logo -->
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="/dashboard">
-                <div class="user-avatar" style="background: var(--primary); color: white;">
+            <a class="navbar-brand d-flex align-items-center" href="/dashboard">
+                <div class="user-avatar">
                     <i class="fas fa-user-md"></i>
                 </div>
                 <span class="d-none d-sm-inline ms-2">Doctor HMS</span>
             </a>
 
             <div class="d-flex align-items-center gap-3 ms-auto">
-                <!-- Search Bar -->
-                <div class="d-none d-md-block position-relative me-3">
-                    <input type="text" class="form-control form-control-sm" placeholder="Search..." style="border-radius: 20px; padding-left: 35px; width: 250px;">
-                    <i class="fas fa-search position-absolute" style="left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 0.875rem;"></i>
-                </div>
-
-                <!-- Notifications -->
-                <button class="btn btn-link text-dark position-relative p-1" title="Notifications">
-                    <i class="fas fa-bell"></i>
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
-                        3
-                    </span>
-                </button>
-
                 <!-- User Menu -->
                 @auth
                     <div class="dropdown">
                         <button class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="user-avatar">
-                                <span class="fw-semibold" style="font-size: 0.875rem;">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}</span>
+                                <span>{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}</span>
                             </div>
                             <div class="text-start d-none d-md-block">
                                 <div class="small fw-semibold">{{ auth()->user()->name ?? 'User' }}</div>
@@ -60,7 +46,7 @@
                             </div>
                             <i class="fas fa-chevron-down small text-muted d-none d-md-inline"></i>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="min-width: 200px;">
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0">
                             <li><h6 class="dropdown-header small fw-semibold">{{ auth()->user()->email }}</h6></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="/profile"><i class="fas fa-user-cog me-2 text-primary"></i>Profile</a></li>
@@ -82,7 +68,7 @@
     <!-- Sidebar Overlay (for mobile) -->
     <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
-    <!-- Sidebar - Skydash Style (Always visible on desktop) -->
+    <!-- Sidebar - Professional Style -->
     <aside id="sidebar" class="sidebar">
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main Menu</div>
@@ -118,8 +104,10 @@
 
         <!-- Sidebar Footer -->
         <div class="sidebar-footer">
-            <div class="small text-muted text-center">
-                © 2026 Doctor HMS<br>
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="small text-muted">
+                    © 2026 Doctor HMS
+                </div>
                 <span class="badge bg-primary-subtle text-primary-emphasis">v1.0</span>
             </div>
         </div>
