@@ -11,11 +11,12 @@ $breadcrumbs = [
     <!-- Page Header -->
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 gap-3" data-aos="fade-down">
         <div>
-            <h3 class="page-title mb-1">Medicines</h3>
-            <p class="page-description mb-0">Manage medicine inventory</p>
+            <h3 class="fw-bold mb-1" style="font-family: var(--font-display);">Medicines</h3>
+            <p class="text-muted mb-0">Manage medicine inventory</p>
         </div>
         <a href="{{ route('medicines.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-            <i class="fas fa-pills me-1"></i> Add Medicine
+            <i class="fas fa-pills me-2"></i>
+            Add Medicine
         </a>
     </div>
 
@@ -35,12 +36,12 @@ $breadcrumbs = [
         </div>
     @endif
 
-    <div class="card shadow-sm" data-aos="fade-up">
+    <div class="card" data-aos="fade-up">
         <!-- Filter/Search Header -->
         <div class="card-header bg-white border-bottom">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 position-relative">
                 <form method="GET" action="{{ route('medicines.index') }}" class="d-flex align-items-center gap-2 flex-1" style="max-width: 400px;">
-                    <div class="input-group flex-1 position-relative">
+                    <div class="input-group" style="max-width: 400px;">
                         <span class="input-group-text bg-light border-end-0">
                             <i class="fas fa-search text-muted"></i>
                         </span>
@@ -49,24 +50,24 @@ $breadcrumbs = [
                         <div id="medicine-dropdown" class="position-absolute start-0 top-100 mt-1 w-100 shadow-lg bg-white rounded-3 border d-none" style="z-index: 1050; max-height: 300px; overflow-y: auto;"></div>
                     </div>
                     <button type="submit" class="btn btn-secondary">
-                        <i class="fas fa-search me-1"></i>Search
+                        <i class="fas fa-search me-2"></i>Search
                     </button>
                     @if($search)
                         <a href="{{ route('medicines.index') }}" class="btn btn-outline-secondary">
-                            <i class="fas fa-times me-1"></i>Clear
+                            <i class="fas fa-times me-2"></i>Clear
                         </a>
                     @endif
                 </form>
 
                 <div class="d-flex gap-2">
                     <a href="{{ route('medicines.template') }}" class="btn btn-outline-secondary btn-sm" title="Download Template">
-                        <i class="fas fa-download me-1"></i>Template
+                        <i class="fas fa-download me-2"></i>Template
                     </a>
                     <button onclick="document.getElementById('exportModal').classList.remove('d-none')" class="btn btn-outline-secondary btn-sm" title="Export CSV">
-                        <i class="fas fa-file-export me-1"></i>Export
+                        <i class="fas fa-file-export me-2"></i>Export
                     </button>
                     <button onclick="document.getElementById('importModal').classList.remove('d-none')" class="btn btn-outline-secondary btn-sm" title="Import CSV">
-                        <i class="fas fa-file-import me-1"></i>Import
+                        <i class="fas fa-file-import me-2"></i>Import
                     </button>
                 </div>
             </div>
@@ -75,15 +76,15 @@ $breadcrumbs = [
         <!-- Medicines Table -->
         <div class="table-responsive">
             <table class="table table-hover mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
-                        <th class="text-uppercase small fw-semibold text-muted">SL</th>
-                        <th class="text-uppercase small fw-semibold text-muted">Brand Name</th>
-                        <th class="text-uppercase small fw-semibold text-muted">Strength</th>
-                        <th class="text-uppercase small fw-semibold text-muted">Dosage Type</th>
-                        <th class="text-uppercase small fw-semibold text-muted">Company</th>
-                        <th class="text-uppercase small fw-semibold text-muted">Package</th>
-                        <th class="text-uppercase small fw-semibold text-muted text-end">Actions</th>
+                        <th>SL</th>
+                        <th>Brand Name</th>
+                        <th>Strength</th>
+                        <th>Dosage Type</th>
+                        <th>Company</th>
+                        <th>Package</th>
+                        <th class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -91,22 +92,24 @@ $breadcrumbs = [
                     <tr>
                         <td class="text-muted">{{ $medicines->firstItem() + $index }}</td>
                         <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="fas fa-pills text-primary"></i>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle bg-primary-100 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-pills text-primary" style="font-size: 0.875rem;"></i>
+                                </div>
                                 <div>
-                                    <div class="fw-medium">{{ $medicine->brand_name }}</div>
+                                    <div class="fw-semibold text-gray-800">{{ $medicine->brand_name }}</div>
                                     @if($medicine->generic_name)
-                                        <div class="small text-muted">{{ $medicine->generic_name }}</div>
+                                        <div class="small text-muted fst-italic">{{ $medicine->generic_name }}</div>
                                     @endif
                                 </div>
                             </div>
                         </td>
-                        <td><span class="badge bg-secondary">{{ $medicine->strength ?? 'N/A' }}</span></td>
+                        <td><span class="badge bg-gray-100 text-gray-700">{{ $medicine->strength ?? 'N/A' }}</span></td>
                         <td><span class="text-muted small">{{ $medicine->dosage_type ?? 'N/A' }}</span></td>
                         <td><span class="text-muted small">{{ $medicine->company_name ?? 'N/A' }}</span></td>
                         <td><span class="text-muted small">{{ $medicine->package_mark ?? 'N/A' }}</span></td>
-                        <td class="text-end">
-                            <div class="d-flex gap-1 justify-content-end">
+                        <td>
+                            <div class="d-flex gap-2 justify-content-end">
                                 <a href="{{ route('medicines.edit', $medicine->id) }}" class="btn btn-sm btn-outline-secondary" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
@@ -130,10 +133,12 @@ $breadcrumbs = [
                                 <x-slot:action>
                                     <div class="d-flex gap-2 justify-content-center flex-wrap">
                                         <a href="{{ route('medicines.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-                                            <i class="fas fa-pills me-1"></i> Add Medicine
+                                            <i class="fas fa-pills me-2"></i>
+                                            Add Medicine
                                         </a>
                                         <button onclick="document.getElementById('importModal').classList.remove('d-none')" class="btn btn-outline-secondary d-flex align-items-center gap-2">
-                                            <i class="fas fa-file-import me-1"></i> Import
+                                            <i class="fas fa-file-import me-2"></i>
+                                            Import
                                         </button>
                                     </div>
                                 </x-slot:action>
@@ -159,7 +164,7 @@ $breadcrumbs = [
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Import Medicines</h5>
+                        <h5 class="modal-title fw-bold" style="font-family: var(--font-display);">Import Medicines</h5>
                         <button onclick="document.getElementById('importModal').classList.add('d-none')" class="btn-close"></button>
                     </div>
                     <form action="{{ route('medicines.import') }}" method="POST" enctype="multipart/form-data" class="d-flex flex-column gap-3 p-4">
@@ -186,7 +191,7 @@ $breadcrumbs = [
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Export Medicines</h5>
+                        <h5 class="modal-title fw-bold" style="font-family: var(--font-display);">Export Medicines</h5>
                         <button onclick="document.getElementById('exportModal').classList.add('d-none')" class="btn-close"></button>
                     </div>
                     <form action="{{ route('medicines.export') }}" method="GET" class="d-flex flex-column gap-3 p-4">
@@ -198,7 +203,7 @@ $breadcrumbs = [
                         <div class="d-flex justify-content-end gap-2">
                             <button type="button" onclick="document.getElementById('exportModal').classList.add('d-none')" class="btn btn-secondary">Cancel</button>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-download me-1"></i>Download CSV
+                                <i class="fas fa-download me-2"></i>Download CSV
                             </button>
                         </div>
                     </form>

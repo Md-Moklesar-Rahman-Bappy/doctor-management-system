@@ -13,3 +13,6 @@ Route::put('/doctors/{id}', [DoctorController::class, 'update'])->name('doctors.
 Route::delete('/doctors/{id}', [DoctorController::class, 'destroy'])->name('doctors.destroy');
 Route::get('/doctors/search', [DoctorController::class, 'search'])->name('doctors.search');
 Route::get('/doctors/autocomplete', [DoctorController::class, 'autocomplete'])->name('doctors.autocomplete');
+Route::post('/doctors/import', [DoctorController::class, 'import'])->name('doctors.import');
+Route::get('/doctors/template', [DoctorController::class, 'template'])->name('doctors.template');
+Route::get('/doctors/export', [DoctorController::class, 'export'])->name('doctors.export');

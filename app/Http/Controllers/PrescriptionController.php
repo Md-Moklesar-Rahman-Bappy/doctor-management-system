@@ -8,20 +8,27 @@ use App\Models\LabTest;
 use App\Models\Patient;
 use App\Models\Prescription;
 use App\Models\Problem;
+use App\Services\ExportService;
+use App\Services\ImportService;
 use App\Services\PrescriptionService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PrescriptionController extends Controller
 {
     protected PrescriptionService $prescriptionService;
+    protected ImportService $importService;
+    protected ExportService $exportService;
 
-    public function __construct(PrescriptionService $prescriptionService)
+    public function __construct(PrescriptionService $prescriptionService, ImportService $importService, ExportService $exportService)
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except(['template', 'export']);
         $this->prescriptionService = $prescriptionService;
+        $this->importService = $importService;
+        $this->exportService = $exportService;
     }
 
     public function index(Request $request): View
@@ -177,5 +184,115 @@ class PrescriptionController extends Controller
         $prescriptions = $this->prescriptionService->getPatientPrescriptions($patientId);
 
         return response()->json(['success' => true, 'data' => $prescriptions]);
+    }
+
+    public function import(Request $request): RedirectResponse
+    {
+        $columnMap = [
+            'patient_id' => 0,
+            'doctor_id' => 1,
+            'problem' => 2,
+            'tests' => 3,
+            'medicines' => 4,
+        ];
+
+        $transformers = [
+            'problem' => function ($value) {
+                if (empty($value)) return json_encode([]);
+                $items = array_map('trim', explode(',', $value));
+                return json_encode(array_filter($items));
+            },
+            'tests' => function ($value) {
+                if (empty($value)) return json_encode([]);
+                $items = array_map('trim', explode(',', $value));
+                return json_encode(array_filter($items));
+            },
+            'medicines' => function ($value) {
+                if (empty($value)) return json_encode([]);
+                $items = json_decode($value, true);
+                if (is_array($items)) return $value;
+                // Assume comma-separated medicine names
+                $meds = array_map('trim', explode(',', $value));
+                $formatted = array_map(function ($name) {
+                    return ['name' => $name, 'dosage' => '', 'timing' => 'after', 'duration' => ''];
+                }, array_filter($meds));
+                return json_encode($formatted);
+            },
+        ];
+
+        $totalImported = $this->importService->importFromFile(
+            $request,
+            new Prescription,
+            $columnMap,
+            'file',
+            [],
+            $transformers
+        );
+
+        if ($totalImported === 0) {
+            return redirect()->route('prescriptions.index')->with('error', 'File is empty or could not be read.');
+        }
+
+        return redirect()->route('prescriptions.index')->with('success', "{$totalImported} prescriptions imported successfully!");
+    }
+
+    public function template(): StreamedResponse
+    {
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="prescription_template.csv"',
+        ];
+
+        return response()->stream(function () {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, ['patient_id', 'doctor_id', 'problem', 'tests', 'medicines']);
+            fputcsv($handle, ['1', '1', 'Fever,Cold', 'CBC,X-Ray', '[{"name":"Paracetamol","dosage":"1+0+1","timing":"after","duration":"3 days"}]']);
+            fclose($handle);
+        }, 200, $headers);
+    }
+
+    public function export(Request $request): StreamedResponse
+    {
+        $user = auth()->user();
+        $doctor = $user->doctor;
+
+        $query = Prescription::with(['patient', 'doctor']);
+
+        if ($doctor) {
+            $query->where('doctor_id', $doctor->id);
+        }
+
+        $search = $request->input('search', '');
+        if ($search) {
+            $query->whereHas('patient', function ($q) use ($search) {
+                $q->where('unique_id', 'like', "%{$search}%")
+                    ->orWhere('patient_name', 'like', "%{$search}%");
+            });
+        }
+
+        return $this->exportService->exportToCsvWithCallback(
+            $query,
+            ['patient_name', 'patient_id', 'doctor_name', 'problem', 'tests', 'medicines', 'date'],
+            function ($prescription) {
+                $problems = is_array($prescription->problem) ? $prescription->problem : json_decode($prescription->problem, true) ?? [];
+                $tests = is_array($prescription->tests) ? $prescription->tests : json_decode($prescription->tests, true) ?? [];
+                $medicines = is_array($prescription->medicines) ? $prescription->medicines : json_decode($prescription->medicines, true) ?? [];
+
+                $medNames = array_map(function ($m) {
+                    return is_array($m) ? ($m['name'] ?? 'N/A') : $m;
+                }, $medicines);
+
+                return [
+                    $prescription->patient->patient_name ?? 'N/A',
+                    $prescription->patient->unique_id ?? 'N/A',
+                    $prescription->doctor->name ?? 'N/A',
+                    implode(', ', $problems),
+                    implode(', ', $tests),
+                    implode(', ', $medNames),
+                    $prescription->created_at->format('Y-m-d'),
+                ];
+            },
+            'prescriptions_export.csv'
+        );
     }
 }

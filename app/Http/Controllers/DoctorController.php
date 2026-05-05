@@ -6,15 +6,23 @@ use App\Http\Requests\StoreDoctorRequest;
 use App\Http\Requests\UpdateDoctorRequest;
 use App\Models\Doctor;
 use App\Models\Patient;
+use App\Services\ExportService;
+use App\Services\ImportService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DoctorController extends Controller
 {
-    public function __construct()
+    protected ImportService $importService;
+    protected ExportService $exportService;
+
+    public function __construct(ImportService $importService, ExportService $exportService)
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except(['autocomplete', 'search', 'template', 'export']);
+        $this->importService = $importService;
+        $this->exportService = $exportService;
     }
 
     public function index(Request $request): View
@@ -162,5 +170,88 @@ class DoctorController extends Controller
             'success' => true,
             'data' => $doctors,
         ]);
+    }
+
+    public function import(Request $request): RedirectResponse
+    {
+        $columnMap = [
+            'name' => 0,
+            'email' => 1,
+            'phone' => 2,
+            'license' => 3,
+            'address' => 4,
+        ];
+
+        $transformers = [
+            'degrees' => function ($value, $record) {
+                return $value ? json_encode(array_map('trim', explode(',', $value))) : null;
+            },
+        ];
+
+        $totalImported = $this->importService->importFromFile(
+            $request,
+            new Doctor,
+            $columnMap,
+            'file',
+            ['name', 'email'],
+            $transformers
+        );
+
+        if ($totalImported === 0) {
+            return redirect()->route('doctors.index')->with('error', 'File is empty or could not be read.');
+        }
+
+        return redirect()->route('doctors.index')->with('success', "{$totalImported} doctors imported successfully!");
+    }
+
+    public function template(): StreamedResponse
+    {
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="doctor_template.csv"',
+        ];
+
+        return response()->stream(function () {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, ['name', 'email', 'phone', 'license', 'address', 'degrees']);
+            fputcsv($handle, ['Dr. John Doe', 'john@example.com', '1234567890', 'MED12345', '123 Main St', 'MBBS,MD']);
+            fclose($handle);
+        }, 200, $headers);
+    }
+
+    public function export(Request $request): StreamedResponse
+    {
+        $search = $request->input('search', '');
+        $query = Doctor::query();
+
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('phone', 'like', "%{$search}%");
+        }
+
+        $columns = [
+            'name' => 'name',
+            'email' => 'email',
+            'phone' => 'phone',
+            'license' => 'license',
+            'address' => 'address',
+        ];
+
+        return $this->exportService->exportToCsvWithCallback(
+            $query,
+            ['name', 'email', 'phone', 'license', 'address', 'degrees'],
+            function ($doctor) {
+                return [
+                    $doctor->name,
+                    $doctor->email,
+                    $doctor->phone,
+                    $doctor->license,
+                    $doctor->address,
+                    $doctor->degrees ? implode(',', $doctor->degrees) : '',
+                ];
+            },
+            'doctors_export.csv'
+        );
     }
 }

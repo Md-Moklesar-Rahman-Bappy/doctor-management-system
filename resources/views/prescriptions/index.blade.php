@@ -10,18 +10,19 @@ $breadcrumbs = [
 <div>
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 gap-3" data-aos="fade-down">
         <div>
-            <h3 class="page-title mb-1">Prescriptions</h3>
-            <p class="page-description mb-0">Manage patient prescriptions</p>
+            <h3 class="fw-bold mb-1" style="font-family: var(--font-display);">Prescriptions</h3>
+            <p class="text-muted mb-0">Manage patient prescriptions</p>
         </div>
         <a href="{{ route('prescriptions.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-            <i class="fas fa-file-prescription me-1"></i> Create Prescription
+            <i class="fas fa-file-prescription me-2"></i>
+            Create Prescription
         </a>
     </div>
 
-    <div class="card shadow-sm" data-aos="fade-up">
+    <div class="card" data-aos="fade-up">
         <div class="card-header bg-white border-bottom">
             <form method="GET" action="{{ route('prescriptions.index') }}" class="d-flex align-items-center gap-2 flex-wrap position-relative">
-                <div class="input-group flex-1 position-relative" style="max-width: 400px;">
+                <div class="input-group" style="max-width: 400px;">
                     <span class="input-group-text bg-light border-end-0">
                         <i class="fas fa-search text-muted"></i>
                     </span>
@@ -30,11 +31,11 @@ $breadcrumbs = [
                     <div id="prescription-dropdown" class="position-absolute start-0 top-100 mt-1 w-100 shadow-lg bg-white rounded-3 border d-none" style="z-index: 1050; max-height: 300px; overflow-y: auto;"></div>
                 </div>
                 <button type="submit" class="btn btn-secondary">
-                    <i class="fas fa-search me-1"></i>Search
+                    <i class="fas fa-search me-2"></i>Search
                 </button>
                 @if($search)
                     <a href="{{ route('prescriptions.index') }}" class="btn btn-outline-secondary">
-                        <i class="fas fa-times me-1"></i>Clear
+                        <i class="fas fa-times me-2"></i>Clear
                     </a>
                 @endif
             </form>
@@ -42,14 +43,14 @@ $breadcrumbs = [
 
         <div class="table-responsive">
             <table class="table table-hover mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th>SL</th>
                         <th>Patient</th>
                         <th>Doctor</th>
                         <th>Date</th>
                         <th>Medicines</th>
-                        <th>Actions</th>
+                        <th class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -57,17 +58,24 @@ $breadcrumbs = [
                     <tr>
                         <td class="text-muted">{{ $prescriptions->firstItem() + $index }}</td>
                         <td>
-                            <a href="{{ route('patients.show', $prescription->patient->id) }}" class="text-decoration-none">
-                                {{ $prescription->patient->patient_name ?? 'N/A' }}
-                            </a>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle bg-emerald-100 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <span class="fw-semibold text-emerald small text-uppercase">{{ substr($prescription->patient->patient_name ?? 'NA', 0, 2) }}</span>
+                                </div>
+                                <div>
+                                    <a href="{{ route('patients.show', $prescription->patient->id) }}" class="fw-medium text-gray-800 text-decoration-none">
+                                        {{ $prescription->patient->patient_name ?? 'N/A' }}
+                                    </a>
+                                </div>
+                            </div>
                         </td>
                         <td class="text-muted">{{ $prescription->doctor->name ?? 'N/A' }}</td>
                         <td class="text-muted">{{ $prescription->prescription_date ?? $prescription->created_at->format('Y-m-d') }}</td>
                         <td>
-                            <span class="badge bg-info-subtle text-info-emphasis">{{ count($prescription->medicines ?? []) }} items</span>
+                            <span class="badge bg-cyan-100 text-cyan-dark">{{ count($prescription->medicines ?? []) }} items</span>
                         </td>
                         <td>
-                            <div class="d-flex gap-1">
+                            <div class="d-flex gap-2 justify-content-end">
                                 <a href="{{ route('prescriptions.show', $prescription->id) }}" class="btn btn-sm btn-outline-primary" title="View">
                                     <i class="fas fa-eye"></i>
                                 </a>
@@ -99,7 +107,8 @@ $breadcrumbs = [
                             >
                                 <x-slot:action>
                                     <a href="{{ route('prescriptions.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-                                        <i class="fas fa-file-prescription me-1"></i> Create Prescription
+                                        <i class="fas fa-file-prescription me-2"></i>
+                                        Create Prescription
                                     </a>
                                 </x-slot:action>
                             </x-empty-state>

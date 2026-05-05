@@ -12,8 +12,9 @@ class ImportService
      * Import records from file, skipping duplicates
      *
      * @param array $uniqueFields Fields to check for duplicates (e.g., ['brand_name', 'company_name'])
+     * @param array $transformers Column transformers: ['column' => callable($value, $record)]
      */
-    public function importFromFile(Request $request, Model $model, array $columnMap, string $identifier = 'file', array $uniqueFields = []): int
+    public function importFromFile(Request $request, Model $model, array $columnMap, string $identifier = 'file', array $uniqueFields = [], array $transformers = []): int
     {
         $request->validate([
             $identifier => 'required|file|mimes:csv,xlsx,xls,txt|max:51200',
@@ -31,7 +32,7 @@ class ImportService
 
         $rows = $this->removeHeaderRow($rows, $columnMap);
 
-        return $this->batchInsert($model, $rows, $columnMap, $uniqueFields);
+        return $this->batchInsert($model, $rows, $columnMap, $uniqueFields, $transformers);
     }
 
     private function parseFile(string $path, string $extension): array
@@ -99,7 +100,7 @@ class ImportService
         return $rows;
     }
 
-    private function batchInsert(Model $model, array $rows, array $columnMap, array $uniqueFields = []): int
+    private function batchInsert(Model $model, array $rows, array $columnMap, array $uniqueFields = [], array $transformers = []): int
     {
         $batchSize = 500;
         $batches = array_chunk($rows, $batchSize);
@@ -124,6 +125,13 @@ class ImportService
                         $record[$dbColumn] = trim($data[$csvIndex] ?? '');
                     } elseif (is_numeric($csvIndex) && isset($data[$csvIndex])) {
                         $record[$dbColumn] = trim($data[$csvIndex] ?? '');
+                    }
+                }
+
+                // Apply transformers if any
+                foreach ($transformers as $column => $transformer) {
+                    if (isset($record[$column])) {
+                        $record[$column] = $transformer($record[$column], $record);
                     }
                 }
 
