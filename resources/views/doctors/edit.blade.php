@@ -23,20 +23,38 @@ $breadcrumbs = [
         <div class="col-lg-8" data-aos="fade-up">
             <div class="card shadow-sm">
                 <div class="card-body p-4">
-                    <form method="POST" action="{{ route('doctors.update', $doctor->id) }}" class="d-flex flex-column gap-3">
+                    <form method="POST" action="{{ route('doctors.update', $doctor->id) }}" class="d-flex flex-column gap-3" novalidate>
                         @csrf
                         @method('PUT')
 
-                        <x-input name="name" label="Full Name" icon="fas fa-user-md" required />
+                        <x-input name="name" label="Full Name" icon="fas fa-user-md" :value="$doctor->name" />
 
-                        <x-input name="license" label="License Number" icon="fas fa-id-card" required />
+                        @if(auth()->user()->role === 'superadmin')
+                            <x-input name="license" label="License Number" icon="fas fa-id-card" :value="$doctor->license" />
+                        @else
+                            <div class="mb-3">
+                                <label class="form-label fw-medium d-flex align-items-center gap-2">
+                                    <i class="fas fa-id-card"></i> License Number
+                                </label>
+                                <div class="form-control bg-light">{{ $doctor->license }}</div>
+                                <input type="hidden" name="license" value="{{ $doctor->license }}">
+                            </div>
+                        @endif
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <x-input name="email" label="Email Address" icon="fas fa-envelope" type="email" required />
+                                @if(auth()->user()->role === 'superadmin')
+                                    <x-input name="email" label="Email Address" icon="fas fa-envelope" type="email" :value="$doctor->email" />
+                                @else
+                                    <label class="form-label fw-medium d-flex align-items-center gap-2">
+                                        <i class="fas fa-envelope"></i> Email Address
+                                    </label>
+                                    <div class="form-control bg-light">{{ $doctor->email }}</div>
+                                    <input type="hidden" name="email" value="{{ $doctor->email }}">
+                                @endif
                             </div>
                             <div class="col-md-6">
-                                <x-input name="phone" label="Phone Number" icon="fas fa-phone" type="tel" />
+                                <x-input name="phone" label="Phone Number" icon="fas fa-phone" type="tel" :value="$doctor->phone" />
                             </div>
                         </div>
 
@@ -82,13 +100,26 @@ $breadcrumbs = [
 
                         <div class="mb-3">
                             <label for="address" class="form-label fw-medium d-flex align-items-center gap-2">
-                                <i class="fas fa-map-marker-alt"></i> Address <span class="text-danger">*</span>
+                                <i class="fas fa-map-marker-alt"></i> Address
                             </label>
                             <textarea id="address" name="address" class="form-control"
-                                      rows="3" placeholder="Enter doctor's address" required>{{ old('address', $doctor->address) }}</textarea>
+                                      rows="3" placeholder="Enter doctor's address">{{ old('address', $doctor->address) }}</textarea>
                             @error('address')
                                 <div class="invalid-feedback d-block"><i class="fas fa-exclamation-circle me-1"></i>{{ $message }}</div>
                             @enderror
+                        </div>
+
+                        <hr>
+                        <h5 class="fw-bold">Change Password</h5>
+                        <p class="text-muted small">Leave blank if you don't want to change the password</p>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <x-input name="password" label="New Password" icon="fas fa-lock" type="password" />
+                            </div>
+                            <div class="col-md-6">
+                                <x-input name="password_confirmation" label="Confirm Password" icon="fas fa-lock" type="password" />
+                            </div>
                         </div>
 
                         @push('scripts')

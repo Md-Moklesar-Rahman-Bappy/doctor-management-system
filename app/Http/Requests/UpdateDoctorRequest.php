@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateDoctorRequest extends FormRequest
 {
@@ -16,29 +17,32 @@ class UpdateDoctorRequest extends FormRequest
 
     public function rules(): array
     {
-        $doctorId = $this->route('doctor');
+        $doctorId = $this->route('id');
 
-        return [
-            'name' => 'required|string|max:255',
-            'license' => 'required|string|unique:doctors,license,'.$doctorId,
-            'email' => 'required|email|unique:doctors,email,'.$doctorId,
-            'phone' => 'required|string|max:20',
-            'address' => 'required|string',
+        $rules = [
+            'name' => 'string|max:255',
+            'license' => ['string', Rule::unique('doctors', 'license')->ignore($doctorId)],
+            'phone' => 'string|max:20',
+            'address' => 'string',
             'degrees' => 'nullable|array',
+            'password' => 'nullable|string|min:8|confirmed',
         ];
+
+        if (auth()->user()->role === 'superadmin') {
+            $rules['email'] = ['email', Rule::unique('doctors', 'email')->ignore($doctorId)];
+        } else {
+            $rules['email'] = 'nullable';
+        }
+
+        return $rules;
     }
 
     public function messages(): array
     {
         return [
-            'name.required' => 'Doctor name is required.',
-            'license.required' => 'License number is required.',
             'license.unique' => 'This license number is already registered.',
-            'email.required' => 'Email address is required.',
             'email.email' => 'Please enter a valid email address.',
             'email.unique' => 'This email is already registered.',
-            'phone.required' => 'Phone number is required.',
-            'address.required' => 'Address is required.',
         ];
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreDoctorRequest;
 use App\Http\Requests\UpdateDoctorRequest;
 use App\Models\Doctor;
+use App\Models\Patient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -59,11 +60,18 @@ class DoctorController extends Controller
         $doctor = Doctor::findOrFail($id);
 
         // Authorization check
-        if ($doctor->user_id !== auth()->id()) {
+        if ($doctor->user_id !== auth()->id() && auth()->user()->role !== 'superadmin') {
             abort(403, 'Unauthorized action.');
         }
 
-        return view('doctors.show', compact('doctor'));
+        // Get recent prescriptions with patient info
+        $prescriptions = $doctor->prescriptions()->with('patient')->latest()->take(10)->get();
+
+        // Get unique patients for this doctor
+        $patientIds = $doctor->prescriptions()->pluck('patient_id')->unique();
+        $patients = Patient::whereIn('id', $patientIds)->get();
+
+        return view('doctors.show', compact('doctor', 'prescriptions', 'patients'));
     }
 
     public function edit($id): View
@@ -83,17 +91,32 @@ class DoctorController extends Controller
         $doctor = Doctor::findOrFail($id);
 
         // Authorization check
-        if ($doctor->user_id !== auth()->id()) {
+        if ($doctor->user_id !== auth()->id() && auth()->user()->role !== 'superadmin') {
             abort(403, 'Unauthorized action.');
         }
 
         $data = $request->validated();
 
-        // Filter out empty degrees and convert to JSON
-        $degrees = isset($data['degrees']) ? array_filter($data['degrees']) : [];
-        $data['degrees'] = !empty($degrees) ? json_encode(array_values($degrees)) : null;
+        // Filter out empty values and only update provided fields
+        $updateData = [];
+        foreach ($data as $key => $value) {
+            if (!empty($value) && $key !== 'password') {
+                $updateData[$key] = $value;
+            }
+        }
 
-        $doctor->update($data);
+        // Handle degrees separately
+        if (isset($data['degrees'])) {
+            $degrees = array_filter($data['degrees']);
+            $updateData['degrees'] = !empty($degrees) ? json_encode(array_values($degrees)) : null;
+        }
+
+        // Handle password separately
+        if (!empty($data['password'])) {
+            $doctor->user->update(['password' => bcrypt($data['password'])]);
+        }
+
+        $doctor->update($updateData);
 
         return redirect()->route('doctors.index')->with('success', 'Doctor updated successfully!');
     }
